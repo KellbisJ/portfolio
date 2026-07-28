@@ -10,12 +10,12 @@ const previewMeData = {
   contentMeTranslations: {
     contentMe_ES: {
       greetingText_ES: `Kellbis Salazar`,
-      contentMeText_ES: `Aprendiz de programador de software. Construyendo aplicaciones full-stack con JavaScript, TypeScript y React.`,
+      contentMeText_ES: `Aprendiz de programador de software.`,
       copiedTextElement_ES: `¡Copiado!`,
     },
     contentMe_EN: {
       greetingText_EN: `Kellbis Salazar`,
-      contentMeText_EN: `Software Programmer Apprentice. Building full-stack applications with JavaScript, TypeScript, and React.`,
+      contentMeText_EN: `Software Programmer Apprentice.`,
       copiedTextElement_EN: `Copied!`,
     },
   },
