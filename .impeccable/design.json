@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-07-28T11:35:00Z",
+  "title": "Design System: Portfolio — Wiener Werkstätte Grid",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Gallery White", "canonical": "#f5f2ed" },
+      "ground-alt": { "role": "neutral", "displayName": "Alt Ground", "canonical": "#ebe7e0" },
+      "rule": { "role": "primary", "displayName": "Rule Black", "canonical": "#1a1d21" },
+      "cell-border": { "role": "primary", "displayName": "Cell Border", "canonical": "#1a1d21" },
+      "cell-border-light": { "role": "neutral", "displayName": "Light Ruling", "canonical": "rgba(26, 29, 33, 0.2)" },
+      "active": { "role": "accent", "displayName": "Teal", "canonical": "#0a9396" },
+      "active-hover": { "role": "accent", "displayName": "Teal Deep", "canonical": "#087b7e" },
+      "active-lighter": { "role": "accent", "displayName": "Teal Lighter", "canonical": "rgba(10, 147, 150, 0.08)" },
+      "silver-sheen": { "role": "effect", "displayName": "Silver Sheen", "canonical": "rgba(192, 192, 192, 0.15)" },
+      "text": { "role": "neutral", "displayName": "Text", "canonical": "#1a1d21" },
+      "text-secondary": { "role": "neutral", "displayName": "Text Secondary", "canonical": "rgba(26, 29, 33, 0.6)" },
+      "text-on-dark": { "role": "neutral", "displayName": "Text on Dark", "canonical": "#f5f2ed" },
+      "text-on-active": { "role": "neutral", "displayName": "Text on Active", "canonical": "#ffffff" },
+      "copy-success": { "role": "utility", "displayName": "Copy Success", "canonical": "#16c47f" },
+      "skeleton": { "role": "utility", "displayName": "Skeleton", "canonical": "#d4d0c8" },
+      "skeleton-lt": { "role": "utility", "displayName": "Skeleton Light", "canonical": "#e2dfd8" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Section titles (h1). Syne uppercase, letter-spaced." },
+      "cartouche": { "displayName": "Cartouche", "purpose": "Ruled section labels. Syne uppercase, heavy letter-spacing." },
+      "body": { "displayName": "Body", "purpose": "Paragraph text. Inter, clean readability." },
+      "label": { "displayName": "Label", "purpose": "Nav links and small UI labels." },
+      "meta": { "displayName": "Meta", "purpose": "Tech tags, year badges, tiny labels." },
+      "meta-sm": { "displayName": "Meta Sm", "purpose": "Smaller meta labels." },
+      "meta-md": { "displayName": "Meta Md", "purpose": "Medium meta labels." },
+      "meta-lg": { "displayName": "Meta Lg", "purpose": "Larger meta labels." },
+      "h2-size": { "displayName": "Heading 2", "purpose": "Sub-section titles." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "fade", "value": "opacity 0.2s ease", "purpose": "Border color and background transitions on hover." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "0px" },
+      { "name": "tablet", "value": "768px" },
+      { "name": "desktop", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ruled Nav Bar",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "A thin ruled bar with letter-spaced uppercase nav links. Active link has an underline in teal. No glassmorphism, no rounded pill.",
+      "html": "<nav class=\"ds-sticky-nav\"><div class=\"ds-sticky-nav__links\"><span class=\"ds-site-name\">KS</span><a class=\"ds-nav-link active\" href=\"#projects\">Projects</a><a class=\"ds-nav-link\" href=\"#skills\">Skills</a><button class=\"ds-nav-translate\">ES</button></div></nav>",
+      "css": ".ds-sticky-nav { border-bottom: 1px solid #1a1d21; margin-bottom: 72px; padding-bottom: 16px; } .ds-sticky-nav__links { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; } .ds-nav-link { font-family: Syne, sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #1a1d21; text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent; transition: border-color 0.2s ease; } .ds-nav-link:hover, .ds-nav-link.active { border-bottom-color: #0a9396; } .ds-nav-translate { margin-left: auto; font-family: Syne, sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid #1a1d21; background: none; padding: 4px 12px; cursor: pointer; }"
+    },
+    {
+      "name": "Tech Badge",
+      "kind": "chip",
+      "refersTo": "tech-badge",
+      "description": "A square grid cell containing a grayscale technology icon and uppercase label. On hover, the icon desaturates and the cell gets a teal tint.",
+      "html": "<div class=\"ds-tech-badge\"><img src=\"https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg\" alt=\"JavaScript\" width=\"24\" height=\"24\"><span>JAVASCRIPT</span></div>",
+      "css": ".ds-tech-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; aspect-ratio: 1; border-right: 1px solid rgba(26,29,33,0.2); border-bottom: 1px solid rgba(26,29,33,0.2); background: #f5f2ed; transition: background 0.2s ease; } .ds-tech-badge:hover { background: rgba(10,147,150,0.08); } .ds-tech-badge img { width: clamp(1.4rem, 3vw, 2rem); height: clamp(1.4rem, 3vw, 2rem); object-fit: contain; filter: grayscale(0.3); transition: filter 0.2s ease; } .ds-tech-badge:hover img { filter: grayscale(0); } .ds-tech-badge span { font-family: Syne, sans-serif; font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(26,29,33,0.6); text-align: center; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card-project",
+      "description": "A bordered card with thick black rule, project title, description, tech tags, and action links. Square cells in a 2-column grid. Hover highlights the border in teal.",
+      "html": "<article class=\"ds-project-card\"><div class=\"ds-project-card__header\"><h3>MoviesKS</h3></div><div class=\"ds-project-card__desc\"><p>A website to browse movies and series.</p></div><div class=\"ds-project-card__tech\"><span>REACT</span><span>TYPESCRIPT</span></div><div class=\"ds-project-card__links\"><a href=\"#\">Live</a><a href=\"#\">Code</a></div></article>",
+      "css": ".ds-project-card { border: 2px solid #1a1d21; padding: 24px; display: flex; flex-direction: column; gap: 16px; transition: border-color 0.3s ease, background 0.3s ease; background: #f5f2ed; } .ds-project-card:hover { border-color: #0a9396; background: rgba(10,147,150,0.08); } .ds-project-card__header h3 { font-family: Syne, sans-serif; font-size: clamp(0.8rem, 2.5vw, 1rem); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1a1d21; margin: 0; } .ds-project-card__desc p { font-size: 0.8rem; color: rgba(26,29,33,0.6); line-height: 1.5; } .ds-project-card__tech { display: flex; flex-wrap: wrap; gap: 4px; } .ds-project-card__tech span { font-family: Syne, sans-serif; font-size: 0.55rem; letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid rgba(26,29,33,0.2); padding: 2px 8px; color: rgba(26,29,33,0.6); } .ds-project-card__links { display: flex; gap: 8px; } .ds-project-card__links a { font-family: Syne, sans-serif; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; padding: 6px 14px; border: 1px solid #1a1d21; transition: all 0.2s ease; } .ds-project-card__links a:first-child { background: #0a9396; color: #ffffff; border-color: #0a9396; } .ds-project-card__links a:first-child:hover { background: #087b7e; } .ds-project-card__links a:last-child { background: transparent; color: #1a1d21; } .ds-project-card__links a:last-child:hover { background: rgba(10,147,150,0.08); border-color: #0a9396; color: #0a9396; }"
+    },
+    {
+      "name": "Study Card",
+      "kind": "card",
+      "refersTo": "card-study",
+      "description": "A bordered card with certificate image, title, year badge, and verification links. Thick black border, no shadow.",
+      "html": "<article class=\"ds-study-card\"><img class=\"ds-study-card__image\" src=\"https://ik.imagekit.io/137/certifications/Screenshot%202025-03-30%20211007.png\" alt=\"Full Stack Developer with JavaScript\"><div class=\"ds-study-card__info\"><h3>Full Stack Developer with JavaScript</h3><span class=\"ds-study-card__year\">2024</span><div class=\"ds-study-card__links\"><a href=\"#\">PLATZI</a></div></div></article>",
+      "css": ".ds-study-card { border: 2px solid #1a1d21; overflow: hidden; display: flex; flex-direction: column; background: #f5f2ed; transition: border-color 0.3s ease; } .ds-study-card:hover { border-color: #0a9396; } .ds-study-card__image { width: 100%; aspect-ratio: 2.4/1; object-fit: cover; display: block; border-bottom: 1px solid #1a1d21; } .ds-study-card__info { padding: 16px; display: flex; flex-direction: column; gap: 8px; } .ds-study-card__info h3 { font-family: Syne, sans-serif; font-size: clamp(0.7rem, 2vw, 0.85rem); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #1a1d21; margin: 0; } .ds-study-card__year { font-family: Syne, sans-serif; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: #1a1d21; color: #f5f2ed; padding: 2px 10px; display: inline-block; align-self: flex-start; } .ds-study-card__links { display: flex; gap: 8px; margin-top: 8px; } .ds-study-card__links a { font-family: Syne, sans-serif; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; color: #0a9396; border-bottom: 1px solid transparent; padding-bottom: 1px; transition: border-color 0.2s ease; } .ds-study-card__links a:hover { border-bottom-color: #0a9396; }"
+    },
+    {
+      "name": "Translate Menu",
+      "kind": "custom",
+      "refersTo": "translate-menu",
+      "description": "A ruled dropdown with bordered options. No flags, no rounded corners — just letter-spaced labels in a grounded white box.",
+      "html": "<div class=\"ds-translate-menu\"><button>Español</button><button>English</button></div>",
+      "css": ".ds-translate-menu { position: absolute; top: calc(100% + 4px); right: 0; background: #f5f2ed; border: 1px solid #1a1d21; z-index: 50; min-width: 120px; display: none; } .ds-translate-menu.open { display: block; } .ds-translate-menu button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 12px; font-family: Syne, sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; background: none; border: none; color: #1a1d21; cursor: pointer; text-align: left; transition: background 0.15s ease; } .ds-translate-menu button:hover { background: rgba(10,147,150,0.08); color: #0a9396; }"
+    },
+    {
+      "name": "Social Icon Button",
+      "kind": "button",
+      "refersTo": "social-icon",
+      "description": "A square bordered icon button. Thin black border, transparent background, teal-tinted hover.",
+      "html": "<button class=\"ds-social-icon\" aria-label=\"GitHub\"><i class=\"devicon-github-original\"></i></button>",
+      "css": ".ds-social-icon { display: inline-flex; justify-content: center; align-items: center; width: 36px; height: 36px; border: 1px solid #1a1d21; background: none; color: #1a1d21; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease; } .ds-social-icon:hover { background: rgba(10,147,150,0.08); border-color: #0a9396; color: #0a9396; }"
+    },
+    {
+      "name": "Loading Skeleton",
+      "kind": "custom",
+      "refersTo": "loading-state",
+      "description": "A shimmer skeleton on a warm gray ground matching the gallery-white palette.",
+      "html": "<div class=\"ds-skeleton ds-skeleton--block\"></div>",
+      "css": ".ds-skeleton { background-color: #d4d0c8; background-image: linear-gradient(90deg, #d4d0c8 0%, #e2dfd8 40%, #d4d0c8 80%); background-size: 200% 100%; animation: ds-shimmer 1.5s linear infinite; } @keyframes ds-shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Wiener Werkstätte Grid",
+    "overview": "A portfolio organized as a strict square-punched lattice on a gallery-white ground. Lacquer-black ruling lines divide content into precise cells. Letter-spaced roman capitals in ruled cartouches announce each section. Teal serves as the single active accent for interactive states. No shadows, no glass, no parallax — flat, architectural, legible.",
+    "keyCharacteristics": [
+      "Gallery-white ground with lacquer-black ruling lines",
+      "Square-punched grid cells for skills, bordered cards for projects and certifications",
+      "Syne (display) + Inter (body) — roman capitals, tight letter-spacing",
+      "Teal as the sole active accent on hover and active states",
+      "Silver sheen effect replaces shadows on hover",
+      "No decorative motion, no glassmorphism, no parallax — flat and architectural"
+    ],
+    "rules": [
+      { "name": "The Rule Line Rule", "body": "Every section boundary is a thin black rule. No colored borders, no rounded corners, no soft shadows.", "section": "layout" },
+      { "name": "The Roman Caps Rule", "body": "All headings use Syne uppercase with tracking 0.08em–0.12em. Lowercase only appears in body copy (Inter).", "section": "typography" },
+      { "name": "The Flat Surface Rule", "body": "Surfaces are flat at rest. The only depth is a subtle silver sheen on hover and a teal border highlight. No drop shadows.", "section": "elevation" },
+      { "name": "The One Accent Rule", "body": "Teal (#0a9396) is the only active color. It appears on hover states, primary buttons, and active nav links. Everything else stays neutral.", "section": "colors" }
+    ],
+    "dos": [
+      "Do use the ruled grid — every element sits in a bordered cell or section.",
+      "Do keep letter-spaced roman caps for all headings and labels.",
+      "Do use grayscale icons that desaturate on hover.",
+      "Do keep the design flat — no shadows, no glass, no parallax.",
+      "Do use the gallery-white ground (#f5f2ed) as the dominant surface."
+    ],
+    "donts": [
+      "Don't use any shadows or elevation — the surface stays flat.",
+      "Don't use glassmorphism, backdrop-filter blur, or translucent surfaces.",
+      "Don't add decorative elements that don't serve the grid structure.",
+      "Don't use rounded corners — every corner is square (0px radius).",
+      "Don't use lowercase for headings — roman caps only.",
+      "Don't add motion or animation beyond simple hover state transitions."
+    ]
+  }
+}

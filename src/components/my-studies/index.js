@@ -1,8 +1,5 @@
-import { LANGUAGES, selectedLanguage, setSelectedLanguage } from "../../language/index.js";
+import { LANGUAGES, selectedLanguage } from "../../language/index.js";
 import { languageEmitter } from "../../language/eventEmitter.js";
-import { imgCreatorDisplayer } from "../../utils/img-creator-displayer/index.js";
-
-
 
 const STUDIES_CONTENT = [
   {
@@ -51,80 +48,80 @@ const STUDIES_CONTENT = [
   },
 ];
 
-const headingStyle = {
-  [LANGUAGES.SPANISH]: "Títulos y CERTIFICACIONES",
-  [LANGUAGES.ENGLISH]: "Education & Certifications"
-};
-
 const myStudiesContent = () => {
   const CONTAINER = document.createElement("div");
   CONTAINER.classList.add("content__my__studies");
 
   const heading = document.createElement("h2");
-  heading.classList.add("tech-section__heading", "studies__section__title");
+  heading.classList.add("cartouche");
 
   const studiesGrid = document.createElement("div");
-  studiesGrid.classList.add("studies__grid");
+  studiesGrid.classList.add("studies-grid");
 
   const renderContentStudies = () => {
-    heading.textContent = headingStyle[selectedLanguage];
+    heading.textContent =
+      selectedLanguage === LANGUAGES.SPANISH
+        ? "Títulos y Certificaciones"
+        : "Education & Certifications";
+
     studiesGrid.innerHTML = "";
 
-    STUDIES_CONTENT.forEach((item, index) => {
-      const delay = Math.min(index * 120, 900);
-
+    STUDIES_CONTENT.forEach((item) => {
       const card = document.createElement("article");
-      card.className = "study__card";
-      card.style.setProperty("--delay", `${delay}ms`);
+      card.className = "study-card";
 
-      const imgWrap = document.createElement("div");
-      imgWrap.className = "study__card__img";
+      // Background image layer
+      const bgWrap = document.createElement("div");
+      bgWrap.classList.add("study-card__bg");
 
-      const certImg = document.createElement("img");
-      certImg.src = item.certificateUrl;
-      certImg.alt = typeof item.title === "object" ? item.title[selectedLanguage] : item.title;
-      certImg.loading = "lazy";
-      certImg.decoding = "async";
+      const bgImg = new Image();
+      bgImg.src = item.certificateUrl;
+      bgImg.alt = "";
+      bgImg.loading = "lazy";
+      bgWrap.appendChild(bgImg);
 
-      imgWrap.appendChild(certImg);
+      // Warm overlay for document-like readability
+      const overlay = document.createElement("div");
+      overlay.classList.add("study-card__overlay");
 
-      const info = document.createElement("div");
-      info.className = "study__card__info";
+      // Content layer
+      const content = document.createElement("div");
+      content.classList.add("study-card__content");
 
-      const titleLabel = document.createElement("h3");
-      titleLabel.textContent = typeof item.title === "object" ? item.title[selectedLanguage] : item.title;
-      info.appendChild(titleLabel);
-
+      // Year badge — prominent stamp
       const yearEl = document.createElement("span");
-      yearEl.className = "study__card__year";
+      yearEl.className = "study-card__year";
       yearEl.textContent = item.year;
-      info.appendChild(yearEl);
+      content.appendChild(yearEl);
 
-      const refsWrap = document.createElement("div");
-      refsWrap.className = "study__card__refs";
+      // Title
+      const titleLabel = document.createElement("h3");
+      titleLabel.textContent =
+        typeof item.title === "object"
+          ? item.title[selectedLanguage]
+          : item.title;
+      content.appendChild(titleLabel);
 
+      // Verify links
       if (item.studiesReferences) {
+        const refsWrap = document.createElement("div");
+        refsWrap.className = "study-card__links";
+
         Object.entries(item.studiesReferences).forEach(([key, url]) => {
           const refLink = document.createElement("a");
           refLink.href = url;
           refLink.target = "_blank";
           refLink.rel = "noopener noreferrer";
-          refLink.className = "study__card__ref";
-
-          const refLabel = document.createElement("span");
-          refLabel.textContent = key.toUpperCase();
-          refLink.appendChild(refLabel);
-
+          refLink.textContent = `Verify ${key.toUpperCase()} →`;
           refsWrap.appendChild(refLink);
         });
+
+        content.appendChild(refsWrap);
       }
 
-      if (refsWrap.childNodes.length > 0) {
-        info.appendChild(refsWrap);
-      }
-
-      card.appendChild(imgWrap);
-      card.appendChild(info);
+      card.appendChild(bgWrap);
+      card.appendChild(overlay);
+      card.appendChild(content);
       studiesGrid.appendChild(card);
     });
   };

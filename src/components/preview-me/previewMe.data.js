@@ -1,36 +1,30 @@
 const previewMeData = {
   meImgUrl: "https://avatars.githubusercontent.com/u/106561967?v=4",
 
-  socialMediaLinks: {
-    gitHubProfile: "https://github.com/KellbisJ",
-  },
   icons: {
     gitHubIcon: "devicon-github-original",
     copyIcon: ["fa-regular", "fa-copy"],
     mailIcon: ["fa-solid", "fa-envelope"],
   },
-  categoryBtnIconsOrdered: ["fa-solid fa-microchip", "fa-solid fa-code", "fa-solid fa-book", "fa-solid fa-briefcase"],
 
   contentMeTranslations: {
     contentMe_ES: {
       greetingText_ES: `Kellbis Salazar`,
-      contentMeText_ES: `Aprendiz de programador de software.`,
+      contentMeText_ES: `Aprendiz de programador de software. Construyendo aplicaciones full-stack con JavaScript, TypeScript y React.`,
       copiedTextElement_ES: `¡Copiado!`,
     },
     contentMe_EN: {
       greetingText_EN: `Kellbis Salazar`,
-      contentMeText_EN: `Software Programmer Apprentice.`,
+      contentMeText_EN: `Software Programmer Apprentice. Building full-stack applications with JavaScript, TypeScript, and React.`,
       copiedTextElement_EN: `Copied!`,
     },
-    myContentCategories_ES: ["Tecnologías", "Proyectos", "Certificaciones"],
-    myContentCategories_EN: ["Technologies", "Projects", "Certifications"],
   },
 };
 
 const previewContentMeSocialMediaBox = [
   {
-    url: previewMeData.socialMediaLinks.gitHubProfile,
-    icon: previewMeData.icons.gitHubIcon,
+    url: "https://github.com/KellbisJ",
+    icon: "devicon-github-original",
   },
 ];
 

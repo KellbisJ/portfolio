@@ -1,7 +1,6 @@
 import { languageEmitter } from "../../language/eventEmitter.js";
 import { selectedLanguage, LANGUAGES } from "../../language/index.js";
 import { copyFieldText } from "../../utils/copy-field/index.js";
-import { translateMenu } from "../translate-menu/index.js";
 import { imgCreatorDisplayer } from "../../utils/img-creator-displayer/index.js";
 import { previewMeData, previewContentMeSocialMediaBox } from "./previewMe.data.js";
 
@@ -13,33 +12,37 @@ const createPreviewMe = () => {
   const previewMeIcons = previewMeData.icons;
   const previewMeContentMeTranlations = previewMeData.contentMeTranslations;
 
-  const contentMePresentation = document.createElement("div");
-  contentMePresentation.classList.add("content__me__presentation");
-
-  const contentMeBrand = document.createElement("section");
-  contentMeBrand.classList.add("content__me__brand");
-
-  const contentMeDescriptionInfo = document.createElement("div");
-  contentMeDescriptionInfo.classList.add("content__me__descriptionInfo");
+  const hero = document.createElement("section");
+  hero.classList.add("hero");
 
   const imgLoadingSkeletonPulse = document.createElement("div");
   imgLoadingSkeletonPulse.classList.add("meImgSk");
 
   imgCreatorDisplayer("meImg", previewMeImgUrl, contentImg, imgLoadingSkeletonPulse);
 
-  const contentMeSocialMedia = document.createElement("div");
-  contentMeSocialMedia.classList.add("content__me__socialMedia");
-
   const myName = document.createElement("h1");
   myName.classList.add("my__name");
   myName.textContent = "Kellbis Salazar";
 
   const contentMeDescription = document.createElement("p");
-  contentMeDescription.classList.add("content__me__description");
+  contentMeDescription.classList.add("hero__desc");
 
-  contentMeBrand.appendChild(contentImg);
-  contentMeBrand.appendChild(myName);
-  contentMeDescriptionInfo.appendChild(contentMeDescription);
+  const socialWrap = document.createElement("div");
+  socialWrap.classList.add("hero__social");
+
+  previewContentMeSocialMediaBox.forEach((socialMediaLink) => {
+      const aElement = document.createElement("a");
+      aElement.href = socialMediaLink.url;
+      aElement.target = "_blank";
+      aElement.rel = "noopener noreferrer";
+      aElement.classList.add("social-media-element");
+
+      const icon = document.createElement("i");
+      icon.classList.add(socialMediaLink.icon);
+
+      aElement.appendChild(icon);
+      socialWrap.appendChild(aElement);
+    });
 
   const emailCopyElement = document.createElement("button");
   emailCopyElement.classList.add("social-media-element", "email__copy");
@@ -58,48 +61,37 @@ const createPreviewMe = () => {
   inputMailField.value = "kellbisdevsw@gmail.com";
   inputMailField.style = "position: absolute; left: -9999px";
 
-  previewContentMeSocialMediaBox.forEach((socialMediaLink) => {
-    const aElement = document.createElement("a");
-    aElement.href = socialMediaLink.url;
-    aElement.target = "_blank";
-    aElement.rel = "noopener noreferrer";
-
-    const socialMediaElement = document.createElement("button");
-    socialMediaElement.type = "button";
-    socialMediaElement.classList.add("social-media-element");
-
-    const socialMediaIcon = document.createElement("i");
-    socialMediaIcon.classList.add(socialMediaLink.icon);
-
-    socialMediaElement.appendChild(socialMediaIcon);
-    aElement.appendChild(socialMediaElement);
-    contentMeSocialMedia.appendChild(aElement);
-  });
-
-  const fineLine = document.createElement("hr");
-  fineLine.classList.add("fine__line");
-
   emailCopyElement.appendChild(copiedMailText);
   emailCopyElement.appendChild(mailICon);
   emailCopyElement.appendChild(inputMailField);
-  contentMeSocialMedia.appendChild(emailCopyElement);
+  socialWrap.appendChild(emailCopyElement);
 
   emailCopyElement.addEventListener("click", () => {
     copyFieldText(inputMailField, emailCopyElement, copiedMailText);
   });
 
-  contentMeBrand.appendChild(contentMeSocialMedia);
-  contentMePresentation.appendChild(contentMeBrand);
-  contentMePresentation.appendChild(contentMeDescriptionInfo);
+  // --- Layout: photo + name on left, description + social on right ---
+  const heroLeft = document.createElement("div");
+  heroLeft.classList.add("hero__left");
+  heroLeft.appendChild(contentImg);
+  heroLeft.appendChild(myName);
+
+  // --- Layout: photo + name on left, description + social on right ---
+  const heroRight = document.createElement("div");
+  heroRight.classList.add("hero__right");
+  heroRight.appendChild(contentMeDescription);
+  heroRight.appendChild(socialWrap);
+
+  hero.appendChild(heroLeft);
+  hero.appendChild(heroRight);
 
   const updateCopiedText = (lang) => {
-    const copiedMailTextEl = document.querySelector(".copy-mail-text");
-    if (!copiedMailTextEl) return;
-
+    const el = document.querySelector(".copy-mail-text");
+    if (!el) return;
     if (lang === LANGUAGES.SPANISH) {
-      copiedMailTextEl.textContent = previewMeContentMeTranlations.contentMe_ES.copiedTextElement_ES;
+      el.textContent = previewMeContentMeTranlations.contentMe_ES.copiedTextElement_ES;
     } else if (lang === LANGUAGES.ENGLISH) {
-      copiedMailTextEl.textContent = previewMeContentMeTranlations.contentMe_EN.copiedTextElement_EN;
+      el.textContent = previewMeContentMeTranlations.contentMe_EN.copiedTextElement_EN;
     }
   };
 
@@ -119,8 +111,7 @@ const createPreviewMe = () => {
     updateCopiedText(lang);
   });
 
-  CONTENT_ME.appendChild(contentMePresentation);
-  CONTENT_ME.appendChild(fineLine);
+  CONTENT_ME.appendChild(hero);
 
   return CONTENT_ME;
 };

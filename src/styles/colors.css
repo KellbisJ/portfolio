@@ -1,41 +1,48 @@
 :root {
-  /* --- Primary palette --- */
-  --color-dark: #25282a;
-  --color-dark-alt: #131313;
-  --color-green: #aaec92;
-  --color-blue: #7fb5ff;
-  --color-coral: #fb9b8f;
-  --color-teal: #0a9396;
-  --color-teal-dark: #087b7e;
-  --color-teal-darker: #066163;
+  /* --- Wiener Werkstätte Grid Palette --- */
 
-  /* --- Neutrals --- */
-  --color-white: #ffffff;
-  --color-off-white: #fdfaf6;
-  --color-light-text: #f6f0f0;
-  --color-bg-light: #eaeaea;
-  --color-bg-glass: rgba(234, 234, 234, 0.7);
-  --color-skeleton: #a6aebf;
-  --color-skeleton-lt: #b0b7cb;
-  --color-skeleton-card: #e0e4ea;
+  /* Ground */
+  --color-ground: #f5f2ed;
+  --color-ground-alt: #ebe7e0;
 
-  /* --- Component-specific --- */
-  --color-menu-heading: #5a5e64;
-  --color-study-card: #d3d3d3;
-  --color-phone-bg: #232323;
-  --color-phone-border: #363636;
-  --color-phone-bezel: #1c1c1c;
-  --color-tech-badge: rgba(70, 70, 70, 0.15);
+  /* Ruling lines and borders */
+  --color-rule: #1a1d21;
+  --color-cell-border: #1a1d21;
+  --color-cell-border-light: rgba(26, 29, 33, 0.2);
+
+  /* Accent — teal (brand) */
+  --color-active: #0a9396;
+  --color-active-hover: #087b7e;
+  --color-active-lighter: rgba(10, 147, 150, 0.08);
+
+  /* Surface effects */
+  --color-silver-sheen: rgba(192, 192, 192, 0.15);
+
+  /* Text */
+  --color-text: #1a1d21;
+  --color-text-secondary: rgba(26, 29, 33, 0.6);
+  --color-text-on-dark: #f5f2ed;
+  --color-text-on-active: #ffffff;
+
+  /* Utility */
   --color-copy-success: #16c47f;
+  --color-skeleton: #d4d0c8;
+  --color-skeleton-lt: #e2dfd8;
 
-  /* --- Semantic aliases --- */
-  --color-text-primary: var(--color-dark);
-  --color-text-on-dark: var(--color-off-white);
-  --color-accent: var(--color-green);
-  --color-accent-teal: var(--color-teal);
-  --color-border-light: rgba(10, 147, 150, 0.4);
-  --color-overlay: rgba(21, 17, 29, 0.144);
-  --color-overlay-dark: rgba(21, 17, 29, 0.4);
-  --color-overlay-darker: rgba(21, 17, 29, 0.6);
-  --color-btn-hover: var(--color-dark);
+  /* Typography */
+  --font-display: "Syne", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 56px;
+  --space-xxxl: 72px;
+
+  /* Grid */
+  --grid-gap: 1px;
+  --cell-border-width: 2px;
 }

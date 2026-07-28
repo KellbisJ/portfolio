@@ -2,89 +2,73 @@ import { selectedLanguage, LANGUAGES, setSelectedLanguage } from "../../language
 import { languageEmitter } from "../../language/eventEmitter.js";
 
 const translateMenu = (translateBtn, langLabel) => {
-  const TRANSLATE_MENU_CONTAINER = document.createElement("div");
-  TRANSLATE_MENU_CONTAINER.classList.add("translate__menu__container");
+  const menu = document.createElement("div");
+  menu.classList.add("translate-menu");
 
-  let showTranslateMenu = false;
+  let isOpen = false;
 
   translateBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-
-    showTranslateMenu = !showTranslateMenu;
-
-    TRANSLATE_MENU_CONTAINER.classList.toggle("show", showTranslateMenu);
+    isOpen = !isOpen;
+    menu.classList.toggle("open", isOpen);
   });
 
-  const updateMenuText = () => {
-    translateMenuTitle.textContent = selectedLanguage === LANGUAGES.SPANISH ? "Idioma:" : "Language:";
+  const updateLabel = () => {
     if (langLabel) {
       langLabel.textContent = selectedLanguage === LANGUAGES.SPANISH ? "ES" : "EN";
     }
   };
 
-  const translateMenuTitle = document.createElement("h3");
-  TRANSLATE_MENU_CONTAINER.appendChild(translateMenuTitle);
-
-  updateMenuText();
-
-  const translateOptionsBtn = document.createElement("div");
-  translateOptionsBtn.classList.add("translate__options__btn", "language-options");
-
   const langConfig = [
-    { key: LANGUAGES.SPANISH, label: "Español", flag: "🇪🇸" },
-    { key: LANGUAGES.ENGLISH, label: "English", flag: "🇺🇸" },
+    { key: LANGUAGES.SPANISH, label: "Español" },
+    { key: LANGUAGES.ENGLISH, label: "English" },
   ];
 
   langConfig.forEach((lang) => {
-    const btn = document.createElement("button");
-    btn.textContent = lang.label;
+      const btn = document.createElement("button");
+      btn.textContent = lang.label;
 
-    btn.setAttribute("data-flag", lang.flag);
-
-    btn.classList.add("prevMeBtn", "lang__select");
-
-    if (selectedLanguage === lang.key) {
-      btn.classList.add("active");
-    }
-
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation(); // visual bug (event bubbling fixed).
-
-      if (selectedLanguage !== lang.key) {
-        TRANSLATE_MENU_CONTAINER.classList.remove("show");
-        showTranslateMenu = false;
-
-        setSelectedLanguage(lang.key);
+      if (selectedLanguage === lang.key) {
+        btn.classList.add("active");
+        btn.setAttribute("aria-current", "true");
       }
+
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (selectedLanguage !== lang.key) {
+          menu.classList.remove("open");
+          isOpen = false;
+          setSelectedLanguage(lang.key);
+        }
+      });
+
+      menu.appendChild(btn);
     });
 
-    translateOptionsBtn.appendChild(btn);
-  });
-
-  TRANSLATE_MENU_CONTAINER.append(translateMenuTitle, translateOptionsBtn);
-
-  translateBtn.appendChild(TRANSLATE_MENU_CONTAINER);
+  translateBtn.appendChild(menu);
 
   document.addEventListener("click", (e) => {
-    if (!translateBtn.contains(e.target) && !TRANSLATE_MENU_CONTAINER.contains(e.target)) {
-      TRANSLATE_MENU_CONTAINER.classList.remove("show");
-      showTranslateMenu = false;
+    if (!translateBtn.contains(e.target) && !menu.contains(e.target)) {
+      menu.classList.remove("open");
+      isOpen = false;
     }
   });
 
   languageEmitter.on("languageChanged", () => {
-    updateMenuText();
-    const buttons = translateOptionsBtn.querySelectorAll(".lang__select");
-    langConfig.forEach((conf, index) => {
-      if (selectedLanguage === conf.key) {
-        buttons[index].classList.add("active");
-      } else {
-        buttons[index].classList.remove("active");
-      }
+      updateLabel();
+      const buttons = menu.querySelectorAll("button");
+      langConfig.forEach((conf, index) => {
+        if (selectedLanguage === conf.key) {
+          buttons[index].classList.add("active");
+          buttons[index].setAttribute("aria-current", "true");
+        } else {
+          buttons[index].classList.remove("active");
+          buttons[index].removeAttribute("aria-current");
+        }
+      });
     });
-  });
 
-  return updateMenuText;
+  return updateLabel;
 };
 
 export { translateMenu };

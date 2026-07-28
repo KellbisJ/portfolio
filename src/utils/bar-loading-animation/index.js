@@ -33,7 +33,7 @@ function barLoadingAnimation() {
   }
 
   loadingAnimationTimeout = setTimeout(() => {
-    progressBarFill.style.width = "100%";
+    progressBarFill.style.transform = "scaleX(1)";
   }, 100);
 
   showLoadingTimeout = setTimeout(() => {

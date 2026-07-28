@@ -27,7 +27,7 @@ const technologiesContent = () => {
   CONTENT_TECHNOLOGIES.classList.add("content__technologies");
 
   const heading = document.createElement("h2");
-  heading.classList.add("tech-section__heading");
+  heading.classList.add("cartouche");
   heading.textContent = selectedLanguage === LANGUAGES.SPANISH ? "Habilidades y Tecnologías" : "Skills & Technologies";
   CONTENT_TECHNOLOGIES.appendChild(heading);
 
@@ -38,61 +38,30 @@ const technologiesContent = () => {
   const buildGrid = () => {
     grid.innerHTML = "";
 
-    techStack.forEach((item, index) => {
-      const badge = document.createElement("button");
+    techStack.forEach((item) => {
+      const badge = document.createElement("div");
       badge.className = "tech-badge";
-      badge.type = "button";
-      badge.tabIndex = -1;
 
-      const iconEl = document.createElement("span");
-      iconEl.className = "tech-badge__icon";
-
-      const img = document.createElement("img");
-      img.src = item.icon;
-      img.alt = `${item.name} logo`;
-      img.width = 20;
-      img.height = 20;
-      img.loading = "lazy";
-
-      iconEl.appendChild(img);
+      const iconEl = document.createElement("img");
+      iconEl.src = item.icon;
+      iconEl.alt = `${item.name}`;
+      iconEl.width = 24;
+      iconEl.height = 24;
+      iconEl.loading = "lazy";
+      iconEl.style.display = "block";
+      iconEl.style.margin = "0 auto";
 
       const label = document.createElement("span");
-      label.className = "tech-badge__label";
       label.textContent = item.name;
 
       badge.appendChild(iconEl);
       badge.appendChild(label);
       grid.appendChild(badge);
     });
-
-    // if (!CONTENT_TECHNOLOGIES.querySelector(".github-card")) {
-    //   const githubCard = document.createElement("div");
-    //   githubCard.classList.add("github-card");
-
-    //   const githubHeading = document.createElement("h3");
-    //   githubHeading.classList.add("github-card__heading");
-    //   githubHeading.id = "githubCardHeading";
-    //   githubHeading.textContent = selectedLanguage === LANGUAGES.SPANISH ? "Mis Contribuciones de GitHub" : "My GitHub Contributions";
-
-    //   const githubImg = document.createElement("img");
-    //   githubImg.src = "https://ghchart.rshah.org/KellbisJ";
-    //   githubImg.alt = "GitHub Contributions Chart";
-    //   githubImg.loading = "lazy";
-    //   githubImg.width = 700;
-    //   githubImg.height = 128;
-
-    //   githubCard.appendChild(githubHeading);
-    //   githubCard.appendChild(githubImg);
-    //   CONTENT_TECHNOLOGIES.appendChild(githubCard);
-    // }
   };
 
   const updateHeading = () => {
     heading.textContent = selectedLanguage === LANGUAGES.SPANISH ? "Habilidades y Tecnologías" : "Skills & Technologies";
-    const githubHeadingEl = document.getElementById("githubCardHeading");
-    if (githubHeadingEl) {
-      githubHeadingEl.textContent = selectedLanguage === LANGUAGES.SPANISH ? "Mis Contribuciones de GitHub" : "My GitHub Contributions";
-    }
   };
 
   buildGrid();
