@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="How a private evaluation arena treats task design, acceptance criteria, and preserved failures as evidence rather than noise." />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@300..700&display=swap" />
+    <link rel="stylesheet" href="../../src/styles/colors.css" />
+    <link rel="stylesheet" href="../../src/styles/article.css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+    <title>Evaluating Local Models: Task Design and Judging Protocols — Kellbis Salazar</title>
+  </head>
+  <body>
+    <div class="article-shell">
+      <header class="article-header">
+        <nav class="article-nav" aria-label="Article">
+          <a href="../../">Kellbis Salazar</a>
+          <a href="../">Research</a>
+          <a href="../../#section-contact">Contact</a>
+        </nav>
+        <p class="article-meta">8 Dec 2026 · EN</p>
+        <h1 class="article-title">Evaluating Local Models: Task Design and Judging Protocols</h1>
+        <ul class="article-tags">
+          <li>Local AI</li>
+          <li>Evaluation</li>
+          <li>Benchmarks</li>
+        </ul>
+      </header>
+
+      <main class="article-body">
+        <p>
+          arena_f_ai is a private arena for comparing local models on the same tasks, under the
+          same conditions. This report publishes its evaluation method — task design,
+          acceptance criteria, and judging protocol — without publishing tasks, prompts, or
+          results from the private system.
+        </p>
+
+        <h2>Task design comes first</h2>
+        <p>
+          An evaluation is only as good as its tasks. A useful task is small enough to judge
+          exactly, realistic enough to matter, and stable enough that two runs are comparable.
+          Tasks that are too open produce opinions; tasks that are too synthetic produce
+          confidence about the wrong thing. The arena therefore treats task design as the main
+          engineering work, and model runs as the cheap part.
+        </p>
+
+        <h2>Acceptance criteria before the run</h2>
+        <p>
+          Every task carries its acceptance criteria before any model sees it: what a correct
+          output must contain, what counts as a failure, and which failures are disqualifying
+          rather than merely imperfect. Writing criteria afterwards is how evaluations quietly
+          turn into rationalizations. Criteria first also makes disagreements productive —
+          when people argue about a result, they are arguing about a written rule, not taste.
+        </p>
+
+        <h2>A judging protocol, not an impression</h2>
+        <p>
+          Judging follows a fixed protocol: the same rubric for every model, the same evidence
+          shown for each verdict, and a recorded reason whenever an output is rejected. Scores
+          without reasons cannot be audited, and unaudited scores cannot be trusted — they can
+          only be repeated. Where judgment is subjective, the protocol says so plainly and
+          records who or what judged, so the result can be weighed accordingly.
+        </p>
+
+        <h2>Failures are evidence</h2>
+        <p>
+          The arena preserves failed outputs instead of cleaning them up. A failure preserved
+          verbatim — prompt, output, criteria, verdict — can be re-examined when models or
+          criteria change; a failure summarized from memory cannot. Over time the failure
+          archive becomes the most valuable asset in the system: it shows exactly where each
+          model breaks, and it stops the same mistaken conclusion from being reached twice.
+        </p>
+
+        <h2>What this method does not claim</h2>
+        <p>
+          A private arena measures performance on its own tasks, on its own machines. It does
+          not produce universal model rankings, and it should not be quoted as one. Its value
+          is local and repeatable: for a given workflow, on given hardware, which model can be
+          trusted with which kind of task — and what evidence supports that answer.
+        </p>
+
+        <div class="article-related">
+          <p>Related private system: <strong>arena_f_ai</strong>. Only this public report is published;
+          no tasks, prompts, or results are exposed.
+          <a href="../../#section-research">See the research section at home</a>.</p>
+        </div>
+      </main>
+
+      <footer class="article-footer">
+        <p>
+          Contact: <a href="mailto:kellbisdevsw@gmail.com">kellbisdevsw@gmail.com</a> ·
+          <a href="https://github.com/KellbisJ" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

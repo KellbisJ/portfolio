@@ -19,14 +19,14 @@ colors:
   copy-success: "#16c47f"
 typography:
   display:
-    fontFamily: "Syne, sans-serif"
+    fontFamily: "Space Grotesk, sans-serif"
     fontSize: "clamp(1rem, 3.5vw, 1.5rem)"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "0.08em"
     textTransform: "uppercase"
   cartouche:
-    fontFamily: "Syne, sans-serif"
+    fontFamily: "Space Grotesk, sans-serif"
     fontSize: "clamp(0.75rem, 2.5vw, 0.9rem)"
     fontWeight: 700
     lineHeight: 1.2
@@ -50,42 +50,42 @@ typography:
     letterSpacing: "0.04em"
     textTransform: "uppercase"
   meta:
-    fontFamily: "Syne, sans-serif"
+    fontFamily: "Space Grotesk, sans-serif"
     fontSize: "0.55rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "0.06em"
     textTransform: "uppercase"
   meta-sm:
-    fontFamily: "Syne, sans-serif"
+    fontFamily: "Space Grotesk, sans-serif"
     fontSize: "0.6rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "0.06em"
     textTransform: "uppercase"
   meta-md:
-    fontFamily: "Syne, sans-serif"
+    fontFamily: "Space Grotesk, sans-serif"
     fontSize: "0.65rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "0.06em"
     textTransform: "uppercase"
   meta-lg:
-    fontFamily: "Syne, sans-serif"
+    fontFamily: "Space Grotesk, sans-serif"
     fontSize: "0.7rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "0.06em"
     textTransform: "uppercase"
   h2-size:
-    fontFamily: "Syne, sans-serif"
+    fontFamily: "Space Grotesk, sans-serif"
     fontSize: "clamp(0.85rem, 2.8vw, 1.1rem)"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "0.08em"
     textTransform: "uppercase"
   brand:
-    fontFamily: "Syne, sans-serif"
+    fontFamily: "Space Grotesk, sans-serif"
     fontSize: "0.8rem"
     fontWeight: 700
     lineHeight: 1.2

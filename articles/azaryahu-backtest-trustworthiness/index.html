@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="How a private algorithmic-trading research system separates provenance, failure modes, and persistent-account simulation from performance claims." />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@300..700&display=swap" />
+    <link rel="stylesheet" href="../../src/styles/colors.css" />
+    <link rel="stylesheet" href="../../src/styles/article.css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
+    <title>Backtest Trustworthiness: Evidence Before Performance — Kellbis Salazar</title>
+  </head>
+  <body>
+    <div class="article-shell">
+      <header class="article-header">
+        <nav class="article-nav" aria-label="Article">
+          <a href="../../">Kellbis Salazar</a>
+          <a href="../">Research</a>
+          <a href="../../#section-contact">Contact</a>
+        </nav>
+        <p class="article-meta">24 Nov 2026 · EN</p>
+        <h1 class="article-title">Backtest Trustworthiness: Evidence Before Performance</h1>
+        <ul class="article-tags">
+          <li>Algorithmic trading</li>
+          <li>Backtesting</li>
+          <li>Evidence</li>
+        </ul>
+      </header>
+
+      <main class="article-body">
+        <p>
+          Azaryahu is a private research system for algorithmic trading. This report does not
+          publish its code, parameters, or results. It publishes the discipline the system is
+          built around: a backtest is only worth reading when its provenance, failure modes,
+          and account assumptions can be inspected before its performance numbers.
+        </p>
+
+        <h2>Provenance before performance</h2>
+        <p>
+          Every run should answer, without archaeology: which data, over which period, produced
+          by which version of the code, under which configuration? If any of those answers has
+          to be reconstructed from memory, the result is an anecdote, not evidence. Provenance
+          is recorded at run time — inputs, code version, and configuration travel with the
+          output — so a later reader never has to trust a summary written afterwards.
+        </p>
+
+        <h2>Failure modes are part of the result</h2>
+        <p>
+          A trustworthy backtest report names how it can be wrong. The recurring failure modes
+          in this kind of research are well known:
+        </p>
+        <ul>
+          <li><strong>Look-ahead:</strong> using information that would not have existed at decision time.</li>
+          <li><strong>Survivorship and selection:</strong> testing only on instruments or periods that survived.</li>
+          <li><strong>Overfitting:</strong> fitting rules to the test period until noise looks like signal.</li>
+          <li><strong>Regime dependence:</strong> a result that quietly requires one market regime to hold forever.</li>
+          <li><strong>Cost blindness:</strong> ignoring fees, slippage, and failed executions.</li>
+        </ul>
+        <p>
+          None of these is eliminated by a good-looking equity curve. They are handled by
+          writing the hypothesis down before the run, keeping failed runs instead of deleting
+          them, and treating any result that cannot describe its own failure modes as unfinished.
+        </p>
+
+        <h2>Persistent-account simulation</h2>
+        <p>
+          Simulating each test as if the account started fresh hides the thing that actually
+          carries risk between trades: state. A persistent-account view keeps cash, open
+          positions, and drawdown history continuous across the simulation, so the path matters,
+          not just individual trades. Two strategies with identical trade lists can behave very
+          differently once state is carried forward — and that difference is usually where the
+          real risk lives.
+        </p>
+
+        <h2>Research discipline</h2>
+        <p>
+          The working rules are deliberately boring: state the hypothesis before running
+          anything, change one thing at a time, keep negative results, and record conclusions
+          only after a local artifact has been tested. Performance, when it is discussed at
+          all, comes last — after provenance, failure modes, and account assumptions have
+          already survived inspection.
+        </p>
+
+        <div class="article-related">
+          <p>Related private system: <strong>Azaryahu</strong>. Only this public report is published;
+          no repository, parameters, account details, or results are exposed.
+          <a href="../../#section-research">See the research section at home</a>.</p>
+        </div>
+      </main>
+
+      <footer class="article-footer">
+        <p>
+          Contact: <a href="mailto:kellbisdevsw@gmail.com">kellbisdevsw@gmail.com</a> ·
+          <a href="https://github.com/KellbisJ" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

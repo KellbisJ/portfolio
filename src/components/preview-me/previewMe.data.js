@@ -10,12 +10,16 @@ const previewMeData = {
   contentMeTranslations: {
     contentMe_ES: {
       greetingText_ES: `Kellbis Salazar`,
-      contentMeText_ES: `Aprendiz de programador de software.`,
+      contentMeText_ES: `Desarrollador de software que construye proyectos web basados en evidencia y escribe investigación técnica sobre IA local y sistemas algorítmicos. Disponible para nuevos proyectos.`,
+      contactAction_ES: `Contacto`,
+      viewWorkAction_ES: `Ver trabajo`,
       copiedTextElement_ES: `¡Copiado!`,
     },
     contentMe_EN: {
       greetingText_EN: `Kellbis Salazar`,
-      contentMeText_EN: `Software Programmer Apprentice.`,
+      contentMeText_EN: `Software developer building evidence-based web projects and writing technical research on local AI and algorithmic systems. Open to new work.`,
+      contactAction_EN: `Contact`,
+      viewWorkAction_EN: `View work`,
       copiedTextElement_EN: `Copied!`,
     },
   },

@@ -2,7 +2,11 @@ import { createPreviewMe } from "../preview-me/index.js";
 import { translateMenu } from "../translate-menu/index.js";
 import { technologiesContent } from "../technologies/index.js";
 import { projectsContent } from "../projects/index.js";
-import { myStudiesContent } from "../my-studies/index.js";
+import { researchContent } from "../research/index.js";
+import { aboutContent } from "../about/index.js";
+import { contactContent } from "../contact/index.js";
+import { LANGUAGES, selectedLanguage } from "../../language/index.js";
+import { languageEmitter } from "../../language/eventEmitter.js";
 
 const navLinkElements = {};
 
@@ -31,9 +35,11 @@ siteName.textContent = "KS";
 navLinks.appendChild(siteName);
 
 const sections = [
-  { id: "section-technologies", labelKey: "technologies", icon: "fa-microchip" },
-  { id: "section-projects", labelKey: "projects", icon: "fa-code" },
-  { id: "section-certifications", labelKey: "certifications", icon: "fa-book" },
+  { id: "section-work", icon: "fa-code", labelEs: "Trabajo", labelEn: "Work" },
+  { id: "section-research", icon: "fa-flask", labelEs: "Investigación", labelEn: "Research" },
+  { id: "section-skills", icon: "fa-microchip", labelEs: "Habilidades", labelEn: "Skills" },
+  { id: "section-about", icon: "fa-user", labelEs: "Sobre mí", labelEn: "About" },
+  { id: "section-contact", icon: "fa-envelope", labelEs: "Contacto", labelEn: "Contact" },
 ];
 
 sections.forEach((section) => {
@@ -44,11 +50,14 @@ sections.forEach((section) => {
 
   const icon = document.createElement("i");
   icon.className = `fa-solid ${section.icon}`;
+  icon.setAttribute("aria-hidden", "true");
   link.appendChild(icon);
 
   const text = document.createElement("span");
-  text.textContent = section.labelKey;
+  text.textContent = selectedLanguage === LANGUAGES.SPANISH ? section.labelEs : section.labelEn;
   text.classList.add("nav-link__text");
+  text.dataset.labelEs = section.labelEs;
+  text.dataset.labelEn = section.labelEn;
   link.appendChild(text);
 
   link.addEventListener("click", (e) => {
@@ -83,42 +92,47 @@ navLinks.appendChild(translateBtn);
 stickyNav.appendChild(navLinks);
 LAYOUT.appendChild(stickyNav);
 
-// Create all content sections
-const techSection = document.createElement("section");
-techSection.id = "section-technologies";
-techSection.classList.add("content__technologies");
+const makeSection = (id, className, contentEl) => {
+  const section = document.createElement("section");
+  section.id = id;
+  section.classList.add(className);
+  contentEl.style.width = "100%";
+  section.appendChild(contentEl);
+  return section;
+};
 
-const techContent = technologiesContent();
-techContent.style.width = "100%";
+const workSection = makeSection("section-work", "content__work", projectsContent());
+const researchSection = makeSection("section-research", "content__research-section", researchContent());
+const skillsSection = makeSection("section-skills", "content__skills-section", technologiesContent());
+const aboutSection = makeSection("section-about", "content__about-section", aboutContent());
+const contactSection = makeSection("section-contact", "content__contact-section", contactContent());
 
-techSection.appendChild(techContent);
+LAYOUT.append(workSection, researchSection, skillsSection, aboutSection, contactSection);
 
-const projectsSection = document.createElement("section");
-projectsSection.id = "section-projects";
-projectsSection.classList.add("content__projects");
+// Footer
+const footer = document.createElement("footer");
+footer.classList.add("site-footer");
+const footerText = document.createElement("p");
+footer.appendChild(footerText);
+LAYOUT.appendChild(footer);
 
-const projectsContentEl = projectsContent();
-projectsContentEl.style.width = "100%";
-
-projectsSection.appendChild(projectsContentEl);
-
-const studiesSection = document.createElement("section");
-studiesSection.id = "section-certifications";
-studiesSection.classList.add("content__my__studies");
-
-const studiesContentEl = myStudiesContent();
-studiesContentEl.style.width = "100%";
-
-studiesSection.appendChild(studiesContentEl);
-
-LAYOUT.appendChild(techSection);
-LAYOUT.appendChild(projectsSection);
-LAYOUT.appendChild(studiesSection);
+const updateFooterAndNav = (lang) => {
+  const isEs = (lang || selectedLanguage) === LANGUAGES.SPANISH;
+  const year = new Date().getFullYear();
+  footerText.textContent = isEs
+    ? `© ${year} Kellbis Salazar · Hecho con HTML, CSS y JavaScript`
+    : `© ${year} Kellbis Salazar · Built with HTML, CSS, and JavaScript`;
+  document.querySelectorAll(".nav-link__text").forEach((el) => {
+    el.textContent = isEs ? el.dataset.labelEs : el.dataset.labelEn;
+  });
+};
+updateFooterAndNav();
+languageEmitter.on("languageChanged", updateFooterAndNav);
 
 // Create preview me (hero header)
 const CONTENT_ME = createPreviewMe();
 if (CONTENT_ME) {
-  LAYOUT.insertBefore(CONTENT_ME, techSection);
+  LAYOUT.insertBefore(CONTENT_ME, workSection);
   CONTENT_ME.classList.add("hero-header");
 
   // Setup translate menu

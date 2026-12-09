@@ -1,74 +1,93 @@
 import { LANGUAGES, selectedLanguage } from "../../language/index.js";
 import { languageEmitter } from "../../language/eventEmitter.js";
+import { technologiesGroups } from "./technologies.data.js";
 
-const techStack = [
-  { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg" },
-  { name: "TypeScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg" },
-  { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg" },
-  { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
-  { name: "Vue.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vuejs/vuejs-original.svg" },
-  { name: "Astro", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/astro/astro-original.svg" },
-  { name: "Vite", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg" },
-  { name: "CSS3", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" },
-  { name: "Tailwind CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
-  { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
-  { name: "Express", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg" },
-  { name: "Django", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/django/django-plain.svg" },
-  { name: "PostgreSQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg" },
-  { name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" },
-  { name: "Git", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" },
-  { name: "GitHub", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" },
-  { name: "Vercel", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg" },
-  { name: "Netlify", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/netlify/netlify-original.svg" },
-];
+const TEXT = {
+  heading: { es: "Habilidades y tecnologías", en: "Skills & Technologies" },
+};
 
 const technologiesContent = () => {
-  const CONTENT_TECHNOLOGIES = document.createElement("div");
-  CONTENT_TECHNOLOGIES.classList.add("content__technologies");
+  const container = document.createElement("div");
+  container.classList.add("content__skills");
 
   const heading = document.createElement("h2");
   heading.classList.add("cartouche");
-  heading.textContent = selectedLanguage === LANGUAGES.SPANISH ? "Habilidades y Tecnologías" : "Skills & Technologies";
-  CONTENT_TECHNOLOGIES.appendChild(heading);
+  container.appendChild(heading);
 
-  const grid = document.createElement("div");
-  grid.classList.add("tech-grid");
-  CONTENT_TECHNOLOGIES.appendChild(grid);
+  const body = document.createElement("div");
+  container.appendChild(body);
 
-  const buildGrid = () => {
-    grid.innerHTML = "";
+  const render = (lang) => {
+    const isEs = (lang || selectedLanguage) === LANGUAGES.SPANISH;
+    heading.textContent = isEs ? TEXT.heading.es : TEXT.heading.en;
+    body.innerHTML = "";
 
-    techStack.forEach((item) => {
-      const badge = document.createElement("div");
-      badge.className = "tech-badge";
+    technologiesGroups.forEach((group) => {
+      const groupEl = document.createElement("div");
+      groupEl.classList.add("skills-group");
 
-      const iconEl = document.createElement("img");
-      iconEl.src = item.icon;
-      iconEl.alt = `${item.name}`;
-      iconEl.width = 24;
-      iconEl.height = 24;
-      iconEl.loading = "lazy";
-      iconEl.style.display = "block";
-      iconEl.style.margin = "0 auto";
+      const groupTitle = document.createElement("h3");
+      groupTitle.classList.add("skills-group__title");
+      groupTitle.textContent = isEs ? group.titleEs : group.titleEn;
+      groupEl.appendChild(groupTitle);
 
-      const label = document.createElement("span");
-      label.textContent = item.name;
+      const hasIcons = group.items.some((item) => item.icon || item.iconClass);
 
-      badge.appendChild(iconEl);
-      badge.appendChild(label);
-      grid.appendChild(badge);
+      if (hasIcons) {
+        const grid = document.createElement("div");
+        grid.classList.add("skills-chip-grid");
+
+        group.items.forEach((item) => {
+          const chip = document.createElement("div");
+          chip.classList.add("skills-chip");
+
+          let iconEl;
+          if (item.icon) {
+            iconEl = document.createElement("img");
+            iconEl.src = item.icon;
+            iconEl.alt = "";
+            iconEl.width = 28;
+            iconEl.height = 28;
+            iconEl.loading = "lazy";
+            iconEl.decoding = "async";
+            iconEl.classList.add("skills-chip__icon");
+          } else {
+            iconEl = document.createElement("i");
+            iconEl.className = item.iconClass;
+            iconEl.setAttribute("aria-hidden", "true");
+            iconEl.classList.add("skills-chip__fonticon");
+          }
+
+          const nameEl = document.createElement("span");
+          nameEl.textContent = item.name || (isEs ? item.nameEs : item.nameEn);
+
+          chip.append(iconEl, nameEl);
+          grid.appendChild(chip);
+        });
+
+        groupEl.appendChild(grid);
+      } else {
+        const list = document.createElement("ul");
+        list.classList.add("skills-list");
+
+        group.items.forEach((item) => {
+          const row = document.createElement("li");
+          row.classList.add("skills-item");
+          row.textContent = isEs ? item.nameEs : item.nameEn;
+          list.appendChild(row);
+        });
+
+        groupEl.appendChild(list);
+      }
+
+      body.appendChild(groupEl);
     });
   };
 
-  const updateHeading = () => {
-    heading.textContent = selectedLanguage === LANGUAGES.SPANISH ? "Habilidades y Tecnologías" : "Skills & Technologies";
-  };
+  render();
+  languageEmitter.on("languageChanged", render);
 
-  buildGrid();
-
-  languageEmitter.on("languageChanged", updateHeading);
-
-  return CONTENT_TECHNOLOGIES;
+  return container;
 };
 
 export { technologiesContent };

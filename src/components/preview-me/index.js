@@ -3,6 +3,7 @@ import { selectedLanguage, LANGUAGES } from "../../language/index.js";
 import { copyFieldText } from "../../utils/copy-field/index.js";
 import { imgCreatorDisplayer } from "../../utils/img-creator-displayer/index.js";
 import { previewMeData, previewContentMeSocialMediaBox } from "./previewMe.data.js";
+import { SITE } from "../../data/site.data.js";
 
 const contentImg = document.createElement("div");
 contentImg.classList.add("content__img");
@@ -18,7 +19,8 @@ const createPreviewMe = () => {
   const imgLoadingSkeletonPulse = document.createElement("div");
   imgLoadingSkeletonPulse.classList.add("meImgSk");
 
-  imgCreatorDisplayer("meImg", previewMeImgUrl, contentImg, imgLoadingSkeletonPulse);
+  const avatarImg = imgCreatorDisplayer("meImg", previewMeImgUrl, contentImg, imgLoadingSkeletonPulse);
+  avatarImg.alt = "Portrait of Kellbis Salazar";
 
   const myName = document.createElement("h1");
   myName.classList.add("my__name");
@@ -58,7 +60,7 @@ const createPreviewMe = () => {
 
   const inputMailField = document.createElement("input");
   inputMailField.type = "text";
-  inputMailField.value = "kellbisdevsw@gmail.com";
+  inputMailField.value = SITE.email;
   inputMailField.style = "position: absolute; left: -9999px";
 
   emailCopyElement.appendChild(copiedMailText);
@@ -85,6 +87,20 @@ const createPreviewMe = () => {
   hero.appendChild(heroLeft);
   hero.appendChild(heroRight);
 
+  const actionsWrap = document.createElement("div");
+  actionsWrap.classList.add("hero__actions");
+
+  const contactAction = document.createElement("a");
+  contactAction.href = "#section-contact";
+  contactAction.classList.add("hero-action", "hero-action--primary");
+
+  const workAction = document.createElement("a");
+  workAction.href = "#section-work";
+  workAction.classList.add("hero-action", "hero-action--secondary");
+
+  actionsWrap.append(contactAction, workAction);
+  hero.appendChild(actionsWrap);
+
   const updateCopiedText = (lang) => {
     const el = document.querySelector(".copy-mail-text");
     if (!el) return;
@@ -98,8 +114,12 @@ const createPreviewMe = () => {
   const updateDescription = (lang) => {
     if (lang === LANGUAGES.SPANISH) {
       contentMeDescription.textContent = previewMeContentMeTranlations.contentMe_ES.contentMeText_ES;
+      contactAction.textContent = previewMeContentMeTranlations.contentMe_ES.contactAction_ES;
+      workAction.textContent = previewMeContentMeTranlations.contentMe_ES.viewWorkAction_ES;
     } else if (lang === LANGUAGES.ENGLISH) {
       contentMeDescription.textContent = previewMeContentMeTranlations.contentMe_EN.contentMeText_EN;
+      contactAction.textContent = previewMeContentMeTranlations.contentMe_EN.contactAction_EN;
+      workAction.textContent = previewMeContentMeTranlations.contentMe_EN.viewWorkAction_EN;
     }
   };
 

@@ -16,9 +16,11 @@ const projectsContent = () => {
 
   const createProjectElements = () => {
     projectsGrid.innerHTML = "";
-    sectionHeading.textContent = selectedLanguage === LANGUAGES.SPANISH ? "Proyectos" : "Projects";
+    sectionHeading.textContent = selectedLanguage === LANGUAGES.SPANISH ? "Trabajo seleccionado" : "Selected Work";
 
-    projectsMaterial.forEach((project) => {
+    projectsMaterial
+      .filter((project) => project.visibility !== "private-report")
+      .forEach((project) => {
       const card = document.createElement("article");
       card.classList.add("project-card");
       card.style.backgroundColor = project.bgColor || "var(--color-ground)";
@@ -54,6 +56,24 @@ const projectsContent = () => {
       const descP = document.createElement("p");
       descP.textContent = project.descriptions[selectedLanguage];
       desc.appendChild(descP);
+
+      // Role and outcome
+      const metaWrap = document.createElement("div");
+      metaWrap.classList.add("project-card__meta");
+
+      if (project.role) {
+        const roleP = document.createElement("p");
+        roleP.classList.add("project-card__role");
+        roleP.textContent = project.role[selectedLanguage];
+        metaWrap.appendChild(roleP);
+      }
+
+      if (project.outcome) {
+        const outcomeP = document.createElement("p");
+        outcomeP.classList.add("project-card__outcome");
+        outcomeP.textContent = project.outcome[selectedLanguage];
+        metaWrap.appendChild(outcomeP);
+      }
 
       // Tech stack
       const techWrap = document.createElement("div");
@@ -93,8 +113,19 @@ const projectsContent = () => {
         linksWrap.appendChild(codeLink);
       }
 
+      if (project.reportUrl || project.caseStudyUrl) {
+        const reportLink = document.createElement("a");
+        reportLink.href = `${import.meta.env.BASE_URL || "/"}${project.reportUrl || project.caseStudyUrl}`;
+        const reportIcon = document.createElement("i");
+        reportIcon.className = "fa-solid fa-file-lines";
+        reportLink.appendChild(reportIcon);
+        reportLink.append(` ${selectedLanguage === LANGUAGES.SPANISH ? "Leer informe" : "Read report"}`);
+        linksWrap.appendChild(reportLink);
+      }
+
       content.appendChild(header);
       content.appendChild(desc);
+      if (metaWrap.hasChildNodes()) content.appendChild(metaWrap);
       content.appendChild(techWrap);
       content.appendChild(linksWrap);
 
