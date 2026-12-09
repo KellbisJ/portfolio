@@ -1,6 +1,6 @@
 # Portfolio — mechanics
 
-Identity and behavior: `.pi/SYSTEM.md`. Visual tokens and type ramp: `DESIGN.md`. This file: commands, layout, data contracts, verification.
+Visual tokens and type ramp: `DESIGN.md` (read for visual work). Product truth — audience, purpose, positioning, claims: `PRODUCT.md` when present (local-only and gitignored). `.impeccable/` gitignored too.
 
 ## Commands
 

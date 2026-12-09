@@ -10,24 +10,28 @@ const projectsContent = () => {
   sectionHeading.classList.add("cartouche");
   CONTENT_PROJECTS.appendChild(sectionHeading);
 
-  const projectsGrid = document.createElement("div");
-  projectsGrid.classList.add("projects-grid");
-  CONTENT_PROJECTS.appendChild(projectsGrid);
+  const shelf = document.createElement("div");
+  shelf.classList.add("project-shelf");
+  shelf.setAttribute("role", "region");
+  shelf.tabIndex = 0;
+  CONTENT_PROJECTS.appendChild(shelf);
 
   const createProjectElements = () => {
-    projectsGrid.innerHTML = "";
-    sectionHeading.textContent = selectedLanguage === LANGUAGES.SPANISH ? "Trabajo seleccionado" : "Selected Work";
+    shelf.innerHTML = "";
+    const headingText =
+      selectedLanguage === LANGUAGES.SPANISH ? "Trabajo seleccionado" : "Selected Work";
+    sectionHeading.textContent = headingText;
+    shelf.setAttribute("aria-label", headingText);
 
     projectsMaterial
       .filter((project) => project.visibility !== "private-report")
       .forEach((project) => {
-      const card = document.createElement("article");
-      card.classList.add("project-card");
-      card.style.backgroundColor = project.bgColor || "var(--color-ground)";
+      const poster = document.createElement("article");
+      poster.classList.add("project-poster");
+      poster.style.backgroundColor = project.bgColor || "var(--color-ground)";
 
-      // Background image layer
       const bgWrap = document.createElement("div");
-      bgWrap.classList.add("project-card__bg");
+      bgWrap.classList.add("project-poster__bg");
 
       const bgImg = new Image();
       bgImg.src = project.imageBackground || project.imageCard || "";
@@ -35,67 +39,62 @@ const projectsContent = () => {
       bgImg.loading = "lazy";
       bgWrap.appendChild(bgImg);
 
-      // Dark overlay for text readability
       const overlay = document.createElement("div");
-      overlay.classList.add("project-card__overlay");
+      overlay.classList.add("project-poster__overlay");
 
-      // Content layer
       const content = document.createElement("div");
-      content.classList.add("project-card__content");
-
-      // Header
-      const header = document.createElement("div");
-      header.classList.add("project-card__header");
-      const title = document.createElement("h3");
-      title.textContent = project.title;
-      header.appendChild(title);
-
-      // Description
-      const desc = document.createElement("div");
-      desc.classList.add("project-card__desc");
-      const descP = document.createElement("p");
-      descP.textContent = project.descriptions[selectedLanguage];
-      desc.appendChild(descP);
-
-      // Role and outcome
-      const metaWrap = document.createElement("div");
-      metaWrap.classList.add("project-card__meta");
+      content.classList.add("project-poster__body");
 
       if (project.role) {
         const roleP = document.createElement("p");
-        roleP.classList.add("project-card__role");
+        roleP.classList.add("project-poster__role");
         roleP.textContent = project.role[selectedLanguage];
-        metaWrap.appendChild(roleP);
+        content.appendChild(roleP);
       }
+
+      const header = document.createElement("div");
+      header.classList.add("project-poster__header");
+      const title = document.createElement("h3");
+      title.textContent = project.title;
+      header.appendChild(title);
+      content.appendChild(header);
+
+      const desc = document.createElement("div");
+      desc.classList.add("project-poster__desc");
+      const descP = document.createElement("p");
+      descP.textContent = project.descriptions[selectedLanguage];
+      desc.appendChild(descP);
+      content.appendChild(desc);
 
       if (project.outcome) {
         const outcomeP = document.createElement("p");
-        outcomeP.classList.add("project-card__outcome");
+        outcomeP.classList.add("project-poster__outcome");
         outcomeP.textContent = project.outcome[selectedLanguage];
-        metaWrap.appendChild(outcomeP);
+        content.appendChild(outcomeP);
       }
 
-      // Tech stack
       const techWrap = document.createElement("div");
-      techWrap.classList.add("project-card__tech");
+      techWrap.classList.add("project-poster__tech");
 
       Object.keys(project.technologies).forEach((tech) => {
         const tag = document.createElement("span");
         tag.textContent = tech;
         techWrap.appendChild(tag);
       });
+      content.appendChild(techWrap);
 
-      // Links
       const linksWrap = document.createElement("div");
-      linksWrap.classList.add("project-card__links");
+      linksWrap.classList.add("project-poster__links");
 
       if (project.projectUrl) {
         const liveLink = document.createElement("a");
+        liveLink.classList.add("project-poster__live");
         liveLink.href = project.projectUrl;
         liveLink.target = "_blank";
         liveLink.rel = "noopener noreferrer";
         const liveIcon = document.createElement("i");
         liveIcon.className = "fa-solid fa-arrow-up-right-from-square";
+        liveIcon.setAttribute("aria-hidden", "true");
         liveLink.appendChild(liveIcon);
         liveLink.append(` ${selectedLanguage === LANGUAGES.SPANISH ? "Ver proyecto" : "Live"}`);
         linksWrap.appendChild(liveLink);
@@ -103,11 +102,13 @@ const projectsContent = () => {
 
       if (project.repositoryUrl) {
         const codeLink = document.createElement("a");
+        codeLink.classList.add("project-poster__code");
         codeLink.href = project.repositoryUrl;
         codeLink.target = "_blank";
         codeLink.rel = "noopener noreferrer";
         const codeIcon = document.createElement("i");
         codeIcon.className = "fa-solid fa-file-code";
+        codeIcon.setAttribute("aria-hidden", "true");
         codeLink.appendChild(codeIcon);
         codeLink.append(" Code");
         linksWrap.appendChild(codeLink);
@@ -115,24 +116,22 @@ const projectsContent = () => {
 
       if (project.reportUrl || project.caseStudyUrl) {
         const reportLink = document.createElement("a");
+        reportLink.classList.add("project-poster__code");
         reportLink.href = `${import.meta.env.BASE_URL || "/"}${project.reportUrl || project.caseStudyUrl}`;
         const reportIcon = document.createElement("i");
         reportIcon.className = "fa-solid fa-file-lines";
+        reportIcon.setAttribute("aria-hidden", "true");
         reportLink.appendChild(reportIcon);
         reportLink.append(` ${selectedLanguage === LANGUAGES.SPANISH ? "Leer informe" : "Read report"}`);
         linksWrap.appendChild(reportLink);
       }
 
-      content.appendChild(header);
-      content.appendChild(desc);
-      if (metaWrap.hasChildNodes()) content.appendChild(metaWrap);
-      content.appendChild(techWrap);
       content.appendChild(linksWrap);
 
-      card.appendChild(bgWrap);
-      card.appendChild(overlay);
-      card.appendChild(content);
-      projectsGrid.appendChild(card);
+      poster.appendChild(bgWrap);
+      poster.appendChild(overlay);
+      poster.appendChild(content);
+      shelf.appendChild(poster);
     });
   };
 
