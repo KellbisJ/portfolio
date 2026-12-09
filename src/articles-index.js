@@ -1,6 +1,11 @@
+import "./styles/colors.css";
+import "./styles/article.css";
+import "./styles/card.css";
 import { sortedArticles } from "./data/articles.data.js";
+import { createCard, resolveCover } from "./components/card/index.js";
+import { LANGUAGES, selectedLanguage } from "./language/index.js";
 
-const isEs = (navigator.language || "").startsWith("es");
+const isEs = selectedLanguage === LANGUAGES.SPANISH;
 
 const heading = document.getElementById("articles-heading");
 const intro = document.getElementById("articles-intro");
@@ -9,40 +14,33 @@ const list = document.getElementById("articles-list");
 if (isEs) {
   heading.textContent = "Investigación";
   intro.textContent =
-    "Informes técnicos de sistemas privados, publicados sin código, credenciales ni parámetros. Cada artículo tiene un idioma principal, indicado en su tarjeta.";
+    "Informes técnicos de sistemas privados, publicados sin código, credenciales ni parámetros. Cada artículo está en español y en inglés; usa el selector ES/EN en la página del artículo.";
   document.documentElement.lang = "es";
 }
 
 const base = import.meta.env.BASE_URL || "/";
 
 sortedArticles.forEach((article) => {
-  const card = document.createElement("article");
-  card.classList.add("article-card");
+  const title = isEs ? article.titleEs : article.titleEn;
+  const url = `${base}${article.url}?lang=${isEs ? "es" : "en"}`;
 
-  const meta = document.createElement("p");
-  meta.classList.add("article-meta");
-  meta.textContent = `${article.date} · ${article.primaryLanguage}`;
-
-  const title = document.createElement("h2");
-  const link = document.createElement("a");
-  link.href = `${base}${article.url}`;
-  link.textContent = isEs ? article.titleEs : article.titleEn;
-  title.appendChild(link);
-
-  const summary = document.createElement("p");
-  summary.textContent = isEs ? article.summaryEs : article.summaryEn;
-
-  const tags = document.createElement("ul");
-  tags.classList.add("article-tags");
-  article.tags.forEach((tag) => {
-    const item = document.createElement("li");
-    item.textContent = tag;
-    tags.appendChild(item);
+  const card = createCard({
+    className: "article-card",
+    cover: resolveCover(article.cover, isEs),
+    plateText: article.date.slice(0, 4),
+    meta: article.date,
+    title,
+    titleHref: url,
+    headingLevel: 2,
+    summary: isEs ? article.summaryEs : article.summaryEn,
+    tags: article.tags,
+    related: `${isEs ? "Relacionado" : "Related"}: ${article.relatedProject}`,
+    footerLink: {
+      href: url,
+      label: isEs ? "Leer artículo" : "Read article",
+      suffix: `${isEs ? " sobre" : " about"} ${title}`,
+    },
   });
 
-  const related = document.createElement("p");
-  related.textContent = `${isEs ? "Relacionado" : "Related"}: ${article.relatedProject}`;
-
-  card.append(meta, title, summary, tags, related);
   list.appendChild(card);
 });

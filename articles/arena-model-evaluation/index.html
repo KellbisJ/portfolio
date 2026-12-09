@@ -7,18 +7,34 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@300..700&display=swap" />
     <link rel="stylesheet" href="../../src/styles/colors.css" />
     <link rel="stylesheet" href="../../src/styles/article.css" />
+    <script>
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        var stored = localStorage.getItem("portfolio-language");
+        var lang = q === "es" || q === "en" ? q : stored === "es" || stored === "en" ? stored : (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "es";
+      } catch (e) {
+        var lang = "en";
+      }
+      document.documentElement.dataset.articleLang = lang;
+      document.documentElement.lang = lang;
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
     <title>Evaluating Local Models: Task Design and Judging Protocols — Kellbis Salazar</title>
   </head>
   <body>
     <div class="article-shell">
+      <section data-article-lang="en" lang="en" data-description="How a private evaluation arena treats task design, acceptance criteria, and preserved failures as evidence rather than noise.">
       <header class="article-header">
         <nav class="article-nav" aria-label="Article">
           <a href="../../">Kellbis Salazar</a>
           <a href="../">Research</a>
           <a href="../../#section-contact">Contact</a>
         </nav>
-        <p class="article-meta">8 Dec 2026 · EN</p>
+        <div class="article-lang-toggle" role="group" aria-label="Language / Idioma">
+          <button type="button" data-article-toggle="es" aria-pressed="false">ES</button>
+          <button type="button" data-article-toggle="en" aria-pressed="false">EN</button>
+        </div>
+        <p class="article-meta">8 Dec 2026</p>
         <h1 class="article-title">Evaluating Local Models: Task Design and Judging Protocols</h1>
         <ul class="article-tags">
           <li>Local AI</li>
@@ -92,6 +108,99 @@
           <a href="https://github.com/KellbisJ" target="_blank" rel="noopener noreferrer">GitHub</a>
         </p>
       </footer>
+      </section>
+
+      <section data-article-lang="es" lang="es" data-description="Cómo una arena privada de evaluación trata el diseño de tareas, los criterios de aceptación y los fallos preservados como evidencia, no como ruido.">
+      <header class="article-header">
+        <nav class="article-nav" aria-label="Artículo">
+          <a href="../../">Kellbis Salazar</a>
+          <a href="../">Investigación</a>
+          <a href="../../#section-contact">Contacto</a>
+        </nav>
+        <div class="article-lang-toggle" role="group" aria-label="Language / Idioma">
+          <button type="button" data-article-toggle="es" aria-pressed="false">ES</button>
+          <button type="button" data-article-toggle="en" aria-pressed="false">EN</button>
+        </div>
+        <p class="article-meta">8 dic 2026</p>
+        <h1 class="article-title">Evaluar modelos locales: diseño de tareas y protocolos de juicio</h1>
+        <ul class="article-tags">
+          <li>IA local</li>
+          <li>Evaluación</li>
+          <li>Benchmarks</li>
+        </ul>
+      </header>
+
+      <main class="article-body">
+        <p>
+          arena_f_ai es una arena privada para comparar modelos locales sobre las mismas tareas,
+          bajo las mismas condiciones. Este informe publica su método de evaluación —diseño de
+          tareas, criterios de aceptación y protocolo de juicio— sin publicar tareas, prompts ni
+          resultados del sistema privado.
+        </p>
+
+        <h2>El diseño de tareas va primero</h2>
+        <p>
+          Una evaluación es tan buena como sus tareas. Una tarea útil es lo bastante pequeña para
+          juzgarla con exactitud, lo bastante realista para importar y lo bastante estable para
+          que dos ejecuciones sean comparables. Las tareas demasiado abiertas producen opiniones;
+          las demasiado sintéticas producen confianza en lo equivocado. Por eso la arena trata el
+          diseño de tareas como el trabajo de ingeniería principal, y las ejecuciones de modelos
+          como la parte barata.
+        </p>
+
+        <h2>Criterios de aceptación antes de la ejecución</h2>
+        <p>
+          Cada tarea lleva sus criterios de aceptación antes de que cualquier modelo la vea: qué
+          debe contener una salida correcta, qué cuenta como fallo y qué fallos son
+          descalificantes en lugar de simplemente imperfectos. Escribir los criterios después es
+          como las evaluaciones se convierten en silencio en racionalizaciones. Además, los
+          criterios primero hacen productivos los desacuerdos: cuando las personas discuten un
+          resultado, discuten una regla escrita, no un gusto.
+        </p>
+
+        <h2>Un protocolo de juicio, no una impresión</h2>
+        <p>
+          El juicio sigue un protocolo fijo: la misma rúbrica para cada modelo, la misma
+          evidencia mostrada para cada veredicto y una razón registrada cuando una salida es
+          rechazada. Las puntuaciones sin razones no se pueden auditar, y las puntuaciones no
+          auditadas no se pueden confiar: solo se pueden repetir. Donde el juicio es subjetivo,
+          el protocolo lo dice claramente y registra quién o qué juzgó, para que el resultado
+          pueda sopesarse en consecuencia.
+        </p>
+
+        <h2>Los fallos son evidencia</h2>
+        <p>
+          La arena conserva las salidas fallidas en lugar de limpiarlas. Un fallo conservado tal
+          cual —prompt, salida, criterios, veredicto— puede reexaminarse cuando cambian los
+          modelos o los criterios; un fallo resumido de memoria, no. Con el tiempo, el archivo de
+          fallos se convierte en el activo más valioso del sistema: muestra exactamente dónde se
+          rompe cada modelo y evita que se llegue dos veces a la misma conclusión equivocada.
+        </p>
+
+        <h2>Lo que este método no afirma</h2>
+        <p>
+          Una arena privada mide el rendimiento en sus propias tareas, en sus propias máquinas.
+          No produce rankings universales de modelos y no debería citarse como si los produjera.
+          Su valor es local y repetible: para un flujo de trabajo dado, en un hardware dado, qué
+          modelo puede encargarse de qué tipo de tarea, y qué evidencia respalda esa respuesta.
+        </p>
+
+        <div class="article-related">
+          <p>Sistema privado relacionado: <strong>arena_f_ai</strong>. Solo se publica este informe
+          público; no se exponen tareas, prompts ni resultados.
+          <a href="../../#section-research">Ver la sección de investigación en la página principal</a>.</p>
+        </div>
+      </main>
+
+      <footer class="article-footer">
+        <p>
+          Contacto: <a href="mailto:kellbisdevsw@gmail.com">kellbisdevsw@gmail.com</a> ·
+          <a href="https://github.com/KellbisJ" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </footer>
+      </section>
     </div>
+
+    <script type="module" src="../../src/article.js"></script>
   </body>
 </html>

@@ -3,6 +3,7 @@ import { translateMenu } from "../translate-menu/index.js";
 import { technologiesContent } from "../technologies/index.js";
 import { projectsContent } from "../projects/index.js";
 import { researchContent } from "../research/index.js";
+import { certificationsContent } from "../certifications/index.js";
 import { aboutContent } from "../about/index.js";
 import { contactContent } from "../contact/index.js";
 import { LANGUAGES, selectedLanguage } from "../../language/index.js";
@@ -38,6 +39,7 @@ const sections = [
   { id: "section-work", icon: "fa-code", labelEs: "Trabajo", labelEn: "Work" },
   { id: "section-research", icon: "fa-flask", labelEs: "Investigación", labelEn: "Research" },
   { id: "section-skills", icon: "fa-microchip", labelEs: "Habilidades", labelEn: "Skills" },
+  { id: "section-certifications", icon: "fa-award", labelEs: "Certificaciones", labelEn: "Certifications" },
   { id: "section-about", icon: "fa-user", labelEs: "Sobre mí", labelEn: "About" },
   { id: "section-contact", icon: "fa-envelope", labelEs: "Contacto", labelEn: "Contact" },
 ];
@@ -104,10 +106,11 @@ const makeSection = (id, className, contentEl) => {
 const workSection = makeSection("section-work", "content__work", projectsContent());
 const researchSection = makeSection("section-research", "content__research-section", researchContent());
 const skillsSection = makeSection("section-skills", "content__skills-section", technologiesContent());
+const certificationsSection = makeSection("section-certifications", "content__certifications-section", certificationsContent());
 const aboutSection = makeSection("section-about", "content__about-section", aboutContent());
 const contactSection = makeSection("section-contact", "content__contact-section", contactContent());
 
-LAYOUT.append(workSection, researchSection, skillsSection, aboutSection, contactSection);
+LAYOUT.append(workSection, researchSection, skillsSection, certificationsSection, aboutSection, contactSection);
 
 // Footer
 const footer = document.createElement("footer");

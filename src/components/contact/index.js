@@ -21,6 +21,9 @@ const contactContent = () => {
   const heading = document.createElement("h2");
   heading.classList.add("cartouche");
 
+  const panel = document.createElement("div");
+  panel.classList.add("contact__panel");
+
   const statement = document.createElement("p");
   statement.classList.add("contact__statement");
 
@@ -63,11 +66,14 @@ const contactContent = () => {
   githubLink.classList.add("hero-action", "hero-action--secondary");
 
   const githubIcon = document.createElement("i");
-  githubIcon.classList.add("devicon-github-original");
+  githubIcon.classList.add("fa-brands", "fa-github");
   githubIcon.setAttribute("aria-hidden", "true");
   githubLink.append(githubIcon, document.createTextNode(" GitHub"));
 
   linksRow.appendChild(githubLink);
+
+  panel.append(statement, emailRow, linksRow);
+  container.append(heading, panel);
 
   const render = (lang) => {
     const isEs = (lang || selectedLanguage) === LANGUAGES.SPANISH;
@@ -81,8 +87,6 @@ const contactContent = () => {
 
   render();
   languageEmitter.on("languageChanged", render);
-
-  container.append(heading, statement, emailRow, linksRow);
 
   return container;
 };

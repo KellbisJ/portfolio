@@ -1,7 +1,8 @@
 import { LANGUAGES, selectedLanguage } from "../../language/index.js";
 import { languageEmitter } from "../../language/eventEmitter.js";
-import { sortedArticles } from "../../data/articles.data.js";
+import { articles, sortedArticles } from "../../data/articles.data.js";
 import { projectsMaterial } from "../projects/projects.data.js";
+import { createCard, resolveCover } from "../card/index.js";
 
 const TEXT = {
   heading: { es: "Investigación", en: "Research" },
@@ -11,6 +12,8 @@ const TEXT = {
   readArticle: { es: "Leer artículo", en: "Read article" },
   allResearch: { es: "Toda la investigación", en: "All research" },
   related: { es: "Relacionado", en: "Related" },
+  privateSystem: { es: "Sistema privado", en: "Private system" },
+  privateReport: { es: "Informe privado", en: "Private report" },
 };
 
 const privateProjects = projectsMaterial.filter(
@@ -18,6 +21,10 @@ const privateProjects = projectsMaterial.filter(
 );
 
 const resolveUrl = (url) => `${import.meta.env.BASE_URL || "/"}${url}`;
+
+const articlePlateText = (article) => article.date.slice(0, 4);
+
+const withLang = (url, isEs) => `${url}?lang=${isEs ? "es" : "en"}`;
 
 const researchContent = () => {
   const container = document.createElement("div");
@@ -46,24 +53,29 @@ const researchContent = () => {
     privateList.classList.add("research-grid");
 
     privateProjects.forEach((project) => {
-      const card = document.createElement("article");
-      card.classList.add("research-card");
+      const matchedArticle = articles.find(
+        (article) => article.url === project.reportUrl
+      );
 
-      const title = document.createElement("h4");
-      title.textContent = project.title;
-
-      const desc = document.createElement("p");
-      desc.textContent = project.descriptions[isEs ? LANGUAGES.SPANISH : LANGUAGES.ENGLISH];
-
-      card.append(title, desc);
-
-      if (project.reportUrl) {
-        const link = document.createElement("a");
-        link.href = resolveUrl(project.reportUrl);
-        link.classList.add("research-card__link");
-        link.textContent = `${t("readReport")} →`;
-        card.appendChild(link);
-      }
+      const card = createCard({
+        className: "research-card",
+        cover: resolveCover(matchedArticle?.cover, isEs),
+        plateText: matchedArticle
+          ? articlePlateText(matchedArticle)
+          : t("privateReport"),
+        meta: matchedArticle ? matchedArticle.date : t("privateSystem"),
+        title: project.title,
+        headingLevel: 4,
+        summary:
+          project.descriptions[isEs ? LANGUAGES.SPANISH : LANGUAGES.ENGLISH],
+        footerLink: project.reportUrl
+          ? {
+              href: withLang(resolveUrl(project.reportUrl), isEs),
+              label: t("readReport"),
+              suffix: `${isEs ? " sobre" : " about"} ${project.title}`,
+            }
+          : null,
+      });
 
       privateList.appendChild(card);
     });
@@ -81,36 +93,27 @@ const researchContent = () => {
     latestList.classList.add("research-grid");
 
     sortedArticles.slice(0, 3).forEach((article) => {
-      const card = document.createElement("article");
-      card.classList.add("research-card");
+      const title = isEs ? article.titleEs : article.titleEn;
+      const url = withLang(resolveUrl(article.url), isEs);
 
-      const meta = document.createElement("p");
-      meta.classList.add("research-card__meta");
-      meta.textContent = `${article.date} · ${article.primaryLanguage}`;
+      const card = createCard({
+        className: "research-card",
+        cover: resolveCover(article.cover, isEs),
+        plateText: articlePlateText(article),
+        meta: article.date,
+        title,
+        titleHref: url,
+        headingLevel: 4,
+        summary: isEs ? article.summaryEs : article.summaryEn,
+        tags: article.tags,
+        related: `${t("related")}: ${article.relatedProject}`,
+        footerLink: {
+          href: url,
+          label: t("readArticle"),
+          suffix: `${isEs ? " sobre" : " about"} ${title}`,
+        },
+      });
 
-      const title = document.createElement("h4");
-      const titleLink = document.createElement("a");
-      titleLink.href = resolveUrl(article.url);
-      titleLink.textContent = isEs ? article.titleEs : article.titleEn;
-      title.appendChild(titleLink);
-
-      const summary = document.createElement("p");
-      summary.textContent = isEs ? article.summaryEs : article.summaryEn;
-
-      const tags = document.createElement("p");
-      tags.classList.add("research-card__tags");
-      tags.textContent = article.tags.join(" · ");
-
-      const related = document.createElement("p");
-      related.classList.add("research-card__related");
-      related.textContent = `${t("related")}: ${article.relatedProject}`;
-
-      const link = document.createElement("a");
-      link.href = resolveUrl(article.url);
-      link.classList.add("research-card__link");
-      link.textContent = `${t("readArticle")} →`;
-
-      card.append(meta, title, summary, tags, related, link);
       latestList.appendChild(card);
     });
 

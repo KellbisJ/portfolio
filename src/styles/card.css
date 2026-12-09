@@ -1,0 +1,208 @@
+/* Shared placard for article and certification cards.
+   Loaded by the home page and the articles index only. */
+
+.card {
+  container-type: inline-size;
+  position: relative;
+  border: 1px solid var(--color-rule);
+  background: var(--color-ground);
+  display: flex;
+  flex-direction: column;
+  transition: background 0.2s ease;
+}
+
+.card:hover {
+  background: var(--color-active-lighter);
+}
+
+.card__media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-ground-alt);
+}
+
+.card__plate {
+  display: flex;
+  align-items: center;
+  padding: var(--space-md);
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 13px,
+    rgba(26, 29, 33, 0.09) 13px,
+    rgba(26, 29, 33, 0.09) 14px
+  );
+}
+
+.card__plate-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 7cqw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+  border-top: 2px solid var(--color-rule);
+  padding-top: var(--space-xs);
+  line-height: 1.1;
+}
+
+.card__header {
+  padding: var(--space-lg) var(--space-lg) 0;
+}
+
+.card__meta {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-active-hover);
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 var(--space-xs);
+}
+
+.card__title {
+  font-size: 0.95rem;
+  line-height: 1.3;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.card__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card__title a:hover {
+  color: var(--color-active-hover);
+}
+
+.card__title a.card-link:focus-visible {
+  outline: none;
+}
+
+.card a.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card:has(a.card-link:focus-visible) {
+  outline: 2px solid var(--color-active);
+  outline-offset: 2px;
+}
+
+.card__footer a:not(.card-link) {
+  position: relative;
+  z-index: 1;
+}
+
+.card__content {
+  padding: var(--space-sm) var(--space-lg) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.card__content p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.card__tags {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.card__tags li {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-cell-border-light);
+  padding: 3px 8px;
+  color: var(--color-text);
+}
+
+.card__related {
+  font-size: 0.75rem;
+}
+
+.card__footer {
+  padding: var(--space-md) var(--space-lg) var(--space-lg);
+  margin-top: auto;
+}
+
+.card__link {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-active);
+  padding-bottom: 2px;
+  white-space: nowrap;
+}
+
+.card__link:hover {
+  color: var(--color-active-hover);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@container (max-width: 340px) {
+  .card__header,
+  .card__content,
+  .card__footer {
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+
+  .card__footer {
+    padding-bottom: var(--space-md);
+  }
+}
+
+@container (min-width: 520px) {
+  .card__title {
+    font-size: 1rem;
+  }
+}
+
+@supports (grid-template-rows: subgrid) {
+  .research-grid > .card,
+  .articles-list > .card,
+  .cert-grid > .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+  }
+
+  .card__footer {
+    margin-top: 0;
+  }
+}

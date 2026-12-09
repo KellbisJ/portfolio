@@ -1,6 +1,5 @@
 import { LANGUAGES, selectedLanguage } from "../../language/index.js";
 import { languageEmitter } from "../../language/eventEmitter.js";
-import { myStudiesContent } from "../my-studies/index.js";
 
 const TEXT = {
   heading: { es: "Sobre mí", en: "About" },
@@ -34,16 +33,23 @@ const aboutContent = () => {
   const heading = document.createElement("h2");
   heading.classList.add("cartouche");
 
+  const layout = document.createElement("div");
+  layout.classList.add("about__layout");
+
   const statement = document.createElement("p");
   statement.classList.add("about__statement");
+
+  const methodWrap = document.createElement("div");
 
   const methodHeading = document.createElement("h3");
   methodHeading.classList.add("about__subheading");
 
-  const methodList = document.createElement("ul");
+  const methodList = document.createElement("ol");
   methodList.classList.add("about__method");
 
-  const certifications = myStudiesContent();
+  methodWrap.append(methodHeading, methodList);
+  layout.append(statement, methodWrap);
+  container.append(heading, layout);
 
   const render = (lang) => {
     const isEs = (lang || selectedLanguage) === LANGUAGES.SPANISH;
@@ -61,8 +67,6 @@ const aboutContent = () => {
 
   render();
   languageEmitter.on("languageChanged", render);
-
-  container.append(heading, statement, methodHeading, methodList, certifications);
 
   return container;
 };

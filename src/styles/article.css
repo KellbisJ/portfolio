@@ -51,6 +51,40 @@ body {
   border-bottom-color: var(--color-active, #0a9396);
 }
 
+html[data-article-lang="es"] [data-article-lang="en"],
+html[data-article-lang="en"] [data-article-lang="es"] {
+  display: none;
+}
+
+.article-lang-toggle {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.article-lang-toggle button {
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text, #1a1d21);
+  background: transparent;
+  border: 1px solid var(--color-rule, #1a1d21);
+  padding: 3px 10px;
+  cursor: pointer;
+}
+
+.article-lang-toggle button:hover {
+  color: var(--color-active, #0a9396);
+  border-color: var(--color-active, #0a9396);
+}
+
+.article-lang-toggle button.is-active {
+  background: var(--color-rule, #1a1d21);
+  color: var(--color-ground, #f5f2ed);
+}
+
 .article-meta {
   font-family: var(--font-display, "Space Grotesk", sans-serif);
   font-size: 0.65rem;
@@ -58,7 +92,7 @@ body {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-active, #0a9396);
-  margin: 32px 0 8px;
+  margin: 16px 0 8px;
 }
 
 .article-title {
@@ -141,41 +175,7 @@ body {
 /* Article index cards (rendered by articles-index.js) */
 .articles-list {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 16px;
   margin-top: 32px;
-}
-
-.article-card {
-  border: 1px solid var(--color-rule, #1a1d21);
-  padding: 24px;
-  background: var(--color-ground, #f5f2ed);
-}
-
-.article-card:hover {
-  background: var(--color-active-lighter, rgba(10, 147, 150, 0.08));
-}
-
-.article-card h2 {
-  font-family: var(--font-display, "Space Grotesk", sans-serif);
-  font-size: 1.05rem;
-  line-height: 1.3;
-  margin: 8px 0;
-}
-
-.article-card h2 a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.article-card h2 a:hover {
-  color: var(--color-active, #0a9396);
-}
-
-.article-card p {
-  margin: 0 0 8px;
-  font-size: 0.9rem;
-}
-
-.article-card .article-meta {
-  margin: 0;
 }

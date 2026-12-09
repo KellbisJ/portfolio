@@ -7,18 +7,34 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@300..700&display=swap" />
     <link rel="stylesheet" href="../../src/styles/colors.css" />
     <link rel="stylesheet" href="../../src/styles/article.css" />
+    <script>
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        var stored = localStorage.getItem("portfolio-language");
+        var lang = q === "es" || q === "en" ? q : stored === "es" || stored === "en" ? stored : (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "es";
+      } catch (e) {
+        var lang = "en";
+      }
+      document.documentElement.dataset.articleLang = lang;
+      document.documentElement.lang = lang;
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
     <title>Un workbench de IA local: enrutamiento, contexto y skills — Kellbis Salazar</title>
   </head>
   <body>
     <div class="article-shell">
+      <section data-article-lang="es" lang="es" data-description="Notas sobre ejecución de modelos locales, enrutamiento de modelos, organización del contexto y diseño de un harness de agentes con una única fuente de verdad.">
       <header class="article-header">
         <nav class="article-nav" aria-label="Artículo">
           <a href="../../">Kellbis Salazar</a>
           <a href="../">Investigación</a>
           <a href="../../#section-contact">Contacto</a>
         </nav>
-        <p class="article-meta">5 dic 2026 · ES</p>
+        <div class="article-lang-toggle" role="group" aria-label="Language / Idioma">
+          <button type="button" data-article-toggle="es" aria-pressed="false">ES</button>
+          <button type="button" data-article-toggle="en" aria-pressed="false">EN</button>
+        </div>
+        <p class="article-meta">5 dic 2026</p>
         <h1 class="article-title">Un workbench de IA local: enrutamiento, contexto y skills</h1>
         <ul class="article-tags">
           <li>IA local</li>
@@ -104,6 +120,110 @@
           <a href="https://github.com/KellbisJ" target="_blank" rel="noopener noreferrer">GitHub</a>
         </p>
       </footer>
+      </section>
+
+      <section data-article-lang="en" lang="en" data-description="Notes on local-model execution, model routing, context organization, and designing an agent harness around a single source of truth.">
+      <header class="article-header">
+        <nav class="article-nav" aria-label="Article">
+          <a href="../../">Kellbis Salazar</a>
+          <a href="../">Research</a>
+          <a href="../../#section-contact">Contact</a>
+        </nav>
+        <div class="article-lang-toggle" role="group" aria-label="Language / Idioma">
+          <button type="button" data-article-toggle="es" aria-pressed="false">ES</button>
+          <button type="button" data-article-toggle="en" aria-pressed="false">EN</button>
+        </div>
+        <p class="article-meta">5 Dec 2026</p>
+        <h1 class="article-title">A Local-AI Workbench: Routing, Context, and Skills</h1>
+        <ul class="article-tags">
+          <li>Local AI</li>
+          <li>Agents</li>
+          <li>Context</li>
+        </ul>
+      </header>
+
+      <main class="article-body">
+        <p>
+          This report describes a private local-language-model workbench and the agent harness
+          built around it. It publishes no code, credentials, or reproducible configuration; it
+          publishes the method: how work with local models is executed, routed, and evaluated
+          without losing control of what was done and why.
+        </p>
+
+        <h2>Local execution first</h2>
+        <p>
+          Running locally changes the right questions. It is no longer about picking "the best
+          model" in the abstract, but which model solves a given task, on a given machine, in
+          how much time and with what footprint. Every conclusion from the workbench is recorded
+          alongside the tool and machine used; a result without that label is a conversation,
+          not evidence.
+        </p>
+
+        <h2>Routing by task</h2>
+        <p>
+          Routing assigns each task to the right model according to its nature — drafting,
+          extraction, code, judgment — instead of sending everything to the largest model. The
+          practical rule is to start with the cheapest local model that can solve the task and
+          scale up only when the task proves it needs to, not by default. This keeps cost and
+          latency visible, and makes failures comparable across models.
+        </p>
+
+        <h2>Organizing context</h2>
+        <p>
+          Context is organized in layers with separate responsibilities:
+        </p>
+        <ul>
+          <li><strong>Context files:</strong> define the operating rules of the agent in that project.</li>
+          <li><strong>Knowledge documents:</strong> describe the domains, not the tasks.</li>
+          <li><strong>Binding documents:</strong> connect knowledge to the concrete artifacts that use it.</li>
+        </ul>
+        <p>
+          Separating these layers avoids the most common failure when working with agents: a
+          single huge document that mixes rules, facts, and state, and that nobody can update
+          without breaking something else.
+        </p>
+
+        <h2>Skills, extensions, and tools</h2>
+        <p>
+          Reusable capabilities live as named skills and extensions, and tools expose small,
+          verifiable actions. The harness is not magic: it is where context, skills, and tools
+          combine in a repeatable way. If a capability cannot be described in one sentence, it
+          does not belong in the harness yet.
+        </p>
+
+        <h2>A single source of truth</h2>
+        <p>
+          The principle that orders everything else: each kind of information has a single
+          canonical place. Rules live in one place, knowledge in another, and artifacts
+          reference without duplicating. When two copies disagree, there is not an editing
+          problem: there is an architecture problem, and it is solved by eliminating one of
+          the copies.
+        </p>
+
+        <h2>Lessons</h2>
+        <ul>
+          <li>Test local artifacts before recording any conclusion.</li>
+          <li>Route by task; scale up in model size only with evidence that it is needed.</li>
+          <li>Preserve failures: they are the evidence that improves the next system.</li>
+          <li>If context does not fit explained in layers, the problem is the structure, not the size.</li>
+        </ul>
+
+        <div class="article-related">
+          <p>Related private system: <strong>LLM workbench &amp; agent harness</strong>. Only this
+          report is published; no code or configuration is exposed.
+          <a href="../../#section-research">See the research section at home</a>.</p>
+        </div>
+      </main>
+
+      <footer class="article-footer">
+        <p>
+          Contact: <a href="mailto:kellbisdevsw@gmail.com">kellbisdevsw@gmail.com</a> ·
+          <a href="https://github.com/KellbisJ" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </footer>
+      </section>
     </div>
+
+    <script type="module" src="../../src/article.js"></script>
   </body>
 </html>

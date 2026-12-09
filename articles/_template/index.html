@@ -1,28 +1,47 @@
 <!doctype html>
 <!-- Template: copy this folder to articles/<new-slug>/, then replace every bracketed placeholder.
      Folders starting with "_" are excluded from the production build (see vite.config.js).
+     Every article is bilingual: one <section data-article-lang> per language on this single page.
+     Keep both sections complete and readable without JavaScript (both render stacked when JS is off;
+     src/article.js and the inline bootstrap below only narrow that to the selected language).
      Add one record to src/data/articles.data.js for the new article. -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="[One-sentence description of the article for search and sharing.]" />
+    <meta name="description" content="[One-sentence description of the article for search and sharing, in the fallback language.]" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@300..700&display=swap" />
     <link rel="stylesheet" href="../../src/styles/colors.css" />
     <link rel="stylesheet" href="../../src/styles/article.css" />
+    <script>
+      try {
+        var q = new URLSearchParams(location.search).get("lang");
+        var stored = localStorage.getItem("portfolio-language");
+        var lang = q === "es" || q === "en" ? q : stored === "es" || stored === "en" ? stored : (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "es";
+      } catch (e) {
+        var lang = "en";
+      }
+      document.documentElement.dataset.articleLang = lang;
+      document.documentElement.lang = lang;
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32x32.png" />
     <title>[Article title] — Kellbis Salazar</title>
   </head>
   <body>
     <div class="article-shell">
+      <section data-article-lang="en" lang="en" data-description="[English one-sentence description.]">
       <header class="article-header">
         <nav class="article-nav" aria-label="Article">
           <a href="../../">Kellbis Salazar</a>
           <a href="../">Research</a>
           <a href="../../#section-contact">Contact</a>
         </nav>
-        <p class="article-meta">[Publication date] · [EN or ES]</p>
-        <h1 class="article-title">[Article title]</h1>
+        <div class="article-lang-toggle" role="group" aria-label="Language / Idioma">
+          <button type="button" data-article-toggle="es" aria-pressed="false">ES</button>
+          <button type="button" data-article-toggle="en" aria-pressed="false">EN</button>
+        </div>
+        <p class="article-meta">[5 Dec 2026]</p>
+        <h1 class="article-title">[Article title in English]</h1>
         <ul class="article-tags">
           <li>[tag]</li>
         </ul>
@@ -32,7 +51,7 @@
         <p>[Opening: the question this report answers, in two or three sentences.]</p>
 
         <h2>[Section heading]</h2>
-        <p>[Body text. Keep the article readable without JavaScript: no client-side rendering.]</p>
+        <p>[Body text in English.]</p>
 
         <div class="article-related">
           <p>[Related project, where applicable.] <a href="../../#section-research">See the research section at home</a></p>
@@ -45,6 +64,46 @@
           <a href="https://github.com/KellbisJ" target="_blank" rel="noopener noreferrer">GitHub</a>
         </p>
       </footer>
+      </section>
+
+      <section data-article-lang="es" lang="es" data-description="[Descripción de una frase en español.]">
+      <header class="article-header">
+        <nav class="article-nav" aria-label="Artículo">
+          <a href="../../">Kellbis Salazar</a>
+          <a href="../">Investigación</a>
+          <a href="../../#section-contact">Contacto</a>
+        </nav>
+        <div class="article-lang-toggle" role="group" aria-label="Language / Idioma">
+          <button type="button" data-article-toggle="es" aria-pressed="false">ES</button>
+          <button type="button" data-article-toggle="en" aria-pressed="false">EN</button>
+        </div>
+        <p class="article-meta">[5 dic 2026]</p>
+        <h1 class="article-title">[Título del artículo en español]</h1>
+        <ul class="article-tags">
+          <li>[etiqueta]</li>
+        </ul>
+      </header>
+
+      <main class="article-body">
+        <p>[Apertura: la pregunta que responde este informe, en dos o tres frases.]</p>
+
+        <h2>[Encabezado de sección]</h2>
+        <p>[Texto principal en español.]</p>
+
+        <div class="article-related">
+          <p>[Proyecto relacionado, si aplica.] <a href="../../#section-research">Ver la sección de investigación en la página principal</a></p>
+        </div>
+      </main>
+
+      <footer class="article-footer">
+        <p>
+          Contacto: <a href="mailto:kellbisdevsw@gmail.com">kellbisdevsw@gmail.com</a> ·
+          <a href="https://github.com/KellbisJ" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </p>
+      </footer>
+      </section>
     </div>
+
+    <script type="module" src="../../src/article.js"></script>
   </body>
 </html>
