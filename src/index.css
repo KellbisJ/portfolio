@@ -1106,6 +1106,85 @@ h2 {
   line-height: 1.25;
 }
 
+/* Skills — ledger cells: framed groups, ruled rows */
+.content__skills-section .cartouche {
+  text-align: left;
+  font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+  letter-spacing: 0.03em;
+  line-height: 1;
+  border-bottom: 2px solid var(--color-rule);
+}
+
+.skills-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.content__skills-section .skills-group {
+  margin: 0;
+  border: 2px solid var(--color-rule);
+  background: var(--color-ground);
+}
+
+.content__skills-section .skills-group__title {
+  margin: 0;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-ground-alt);
+  border-bottom: 2px solid var(--color-rule);
+  font-size: 0.85rem;
+}
+
+.content__skills-section .skills-chip-grid {
+  flex-direction: column;
+  gap: 0;
+}
+
+.content__skills-section .skills-chip {
+  flex: none;
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border: 0;
+  border-bottom: 1px solid var(--color-cell-border-light);
+  text-align: left;
+}
+
+.content__skills-section .skills-chip:last-child {
+  border-bottom: 0;
+}
+
+.content__skills-section .skills-chip__icon {
+  filter: none;
+  flex: none;
+}
+
+.content__skills-section .skills-chip__fonticon {
+  color: var(--color-text);
+  flex: none;
+}
+
+.content__skills-section .skills-chip span {
+  font-size: 0.8rem;
+  color: var(--color-text);
+  text-align: left;
+}
+
+.content__skills-section .skills-chip:hover {
+  background: var(--color-active-lighter);
+}
+
+.content__skills-section .skills-chip:hover span {
+  color: var(--color-active-hover);
+}
+
+@media (max-width: 720px) {
+  .skills-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Research preview */
 .research__head {
   display: flex;

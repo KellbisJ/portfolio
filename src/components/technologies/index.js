@@ -15,6 +15,7 @@ const technologiesContent = () => {
   container.appendChild(heading);
 
   const body = document.createElement("div");
+  body.classList.add("skills-groups");
   container.appendChild(body);
 
   const render = (lang) => {
