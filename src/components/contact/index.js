@@ -6,8 +6,8 @@ import { SITE } from "../../data/site.data.js";
 const TEXT = {
   heading: { es: "Contacto", en: "Contact" },
   statement: {
-    es: "Para proyectos de desarrollo web o colaboraciones de investigación técnica, el correo es la forma más rápida de contactarme. Respondo con un siguiente paso claro y mi disponibilidad actual.",
-    en: "For web development projects or technical research collaborations, email is the fastest way to reach me. I reply with a clear next step and my current availability.",
+    es: "¿Necesitas un proyecto web o quieres colaborar en investigación técnica? El correo es la forma más rápida de contactarme. Respondo con un siguiente paso claro y mi disponibilidad actual.",
+    en: "Need a web project built, or want to collaborate on technical research? Email is the fastest way to reach me. I'll reply with a clear next step and my current availability.",
   },
   copyEmail: { es: "Copiar correo", en: "Copy email" },
   copied: { es: "¡Copiado!", en: "Copied!" },

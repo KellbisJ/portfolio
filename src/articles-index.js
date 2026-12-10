@@ -35,7 +35,7 @@ const list = document.getElementById("articles-list");
 if (isEs) {
   heading.textContent = "Artículos";
   intro.textContent =
-    "Informes de investigación, notas de lectura y apuntes breves, incluidos informes de sistemas privados publicados sin código, credenciales ni parámetros. Cada artículo está en español y en inglés; usa el selector de categoría aquí y el selector ES/EN en la página del artículo.";
+    "Investigación, notas de lectura y apuntes breves, en español y en inglés. Algunos informes vienen de sistemas privados y se publican sin código, credenciales ni parámetros. Elige una categoría aquí y usa el selector ES/EN en la página del artículo.";
   document.documentElement.lang = "es";
 }
 

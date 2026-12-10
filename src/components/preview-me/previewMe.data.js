@@ -10,7 +10,7 @@ const previewMeData = {
   contentMeTranslations: {
     contentMe_ES: {
       greetingText_ES: `Kellbis Salazar`,
-      contentMeText_ES: `Desarrollador de software que construye proyectos web basados en evidencia y escribe investigación técnica sobre IA local y sistemas algorítmicos. Disponible para nuevos proyectos.`,
+      contentMeText_ES: `Soy desarrollador de software. Construyo proyectos web basados en evidencia y escribo investigación técnica sobre IA local y sistemas algorítmicos. Disponible para nuevos proyectos.`,
       contactAction_ES: `Contacto`,
       viewWorkAction_ES: `Ver trabajo`,
       copyEmail_ES: `Copiar correo electrónico`,
@@ -18,7 +18,7 @@ const previewMeData = {
     },
     contentMe_EN: {
       greetingText_EN: `Kellbis Salazar`,
-      contentMeText_EN: `Software developer building evidence-based web projects and writing technical research on local AI and algorithmic systems. Open to new work.`,
+      contentMeText_EN: `Software developer. I build evidence-based web projects and write technical research on local AI and algorithmic systems. Open to new work.`,
       contactAction_EN: `Contact`,
       viewWorkAction_EN: `View work`,
       copyEmail_EN: `Copy email address`,

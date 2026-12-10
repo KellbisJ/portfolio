@@ -48,7 +48,7 @@ const translateMenu = (translateBtn, langLabel) => {
     }
     translateBtn.setAttribute(
       "aria-label",
-      isEs ? "ES — Cambiar idioma" : "EN — Change language"
+      isEs ? "Cambiar idioma" : "Change language"
     );
   };
 
