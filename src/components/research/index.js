@@ -1,6 +1,6 @@
 import { LANGUAGES, selectedLanguage } from "../../language/index.js";
 import { languageEmitter } from "../../language/eventEmitter.js";
-import { articles, sortedArticles } from "../../data/articles.data.js";
+import { sortedArticles } from "../../data/articles.data.js";
 import { projectsMaterial } from "../projects/projects.data.js";
 import { resolveCover } from "../card/index.js";
 
@@ -62,21 +62,16 @@ const researchContent = () => {
     const entries = document.createElement("div");
     entries.classList.add("research__entries");
 
-    const appendEntry = ({ article, project, coverArticle }) => {
+    const appendEntry = ({ article, project }) => {
       const entry = document.createElement("article");
       entry.classList.add("research-entry");
 
       const date = document.createElement("p");
       date.classList.add("research-entry__date");
-      const coverSource = article || coverArticle;
-      if (coverSource) {
-        date.appendChild(document.createTextNode(coverSource.date.slice(5)));
-        const year = document.createElement("small");
-        year.textContent = coverSource.date.slice(0, 4);
-        date.appendChild(year);
-      } else {
-        date.textContent = t("privateSystem");
-      }
+      date.appendChild(document.createTextNode(article.date.slice(5)));
+      const year = document.createElement("small");
+      year.textContent = article.date.slice(0, 4);
+      date.appendChild(year);
       entry.appendChild(date);
 
       if (project) {
@@ -167,42 +162,18 @@ const researchContent = () => {
         reportFacet.appendChild(link);
 
         entry.appendChild(reportFacet);
-      } else if (project?.reportUrl) {
-        const systemFacet = entry.querySelector(".research-entry__facet");
-        const link = document.createElement("a");
-        link.classList.add("research-entry__pill");
-        link.href = withLang(resolveUrl(project.reportUrl), isEs);
-        link.appendChild(document.createTextNode(t("readArticle")));
-        const suffix = document.createElement("span");
-        suffix.classList.add("visually-hidden");
-        suffix.textContent = `${isEs ? " sobre" : " about"} ${project.title}`;
-        link.appendChild(suffix);
-        link.appendChild(document.createTextNode(" →"));
-        systemFacet.appendChild(link);
       }
 
       entries.appendChild(entry);
     };
 
-    const latestArticles = sortedArticles.slice(0, 3);
-    latestArticles.forEach((article) => {
+    // Home preview is capped at the three latest; /articles/ lists every record.
+    sortedArticles.slice(0, 3).forEach((article) => {
       const project = privateProjects.find(
         (candidate) => candidate.reportUrl === article.url
       );
-      appendEntry({ article, project, coverArticle: article });
+      appendEntry({ article, project });
     });
-
-    privateProjects
-      .filter(
-        (project) =>
-          !latestArticles.some((article) => article.url === project.reportUrl)
-      )
-      .forEach((project) => {
-        const coverArticle = articles.find(
-          (article) => article.url === project.reportUrl
-        );
-        appendEntry({ article: null, project, coverArticle });
-      });
 
     body.appendChild(entries);
 

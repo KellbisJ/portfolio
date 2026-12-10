@@ -111,36 +111,6 @@ const projectsMaterial = [
     technologies: { React: "", TypeScript: "", TailwindCSS: "", ViteJS: "" },
     bgColor: "linear-gradient(to right, #4299e1, #9f7aea, #f56565)",
   },
-  {
-    title: "Consectetur adipiscing",
-    visibility: "private-report",
-    reportUrl: "articles/lorem-ipsum-3/",
-    descriptions: {
-      [LANGUAGES.SPANISH]: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
-      [LANGUAGES.ENGLISH]: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
-    },
-    technologies: {},
-  },
-  {
-    title: "Dolor sit amet",
-    visibility: "private-report",
-    reportUrl: "articles/lorem-ipsum-2/",
-    descriptions: {
-      [LANGUAGES.SPANISH]: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
-      [LANGUAGES.ENGLISH]: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
-    },
-    technologies: {},
-  },
-  {
-    title: "Lorem ipsum",
-    visibility: "private-report",
-    reportUrl: "articles/lorem-ipsum-1/",
-    descriptions: {
-      [LANGUAGES.SPANISH]: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
-      [LANGUAGES.ENGLISH]: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.",
-    },
-    technologies: {},
-  },
 ];
 
 export { projectsMaterial };

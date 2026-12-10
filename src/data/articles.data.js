@@ -1,54 +1,19 @@
-// cover: { src, altEs, altEn } or null. Null renders the typographic plate.
-// Images are ~1200px WebP, 16:10 crop-safe, centre-weighted.
-// category is the kind of piece; relatedProject carries provenance (its public/private status lives on the project record).
 const articles = [
   {
-    slug: "lorem-ipsum-1",
-    url: "articles/lorem-ipsum-1/",
+    slug: "what-survives-the-way-of-learning",
+    url: "articles/what-survives-the-way-of-learning/",
     cover: null,
-    titleEn: "Lorem ipsum dolor sit amet",
-    titleEs: "Lorem ipsum dolor sit amet",
+    titleEn: "What Survives: The Way of Learning",
+    titleEs: "Lo que sobrevive: la manera de aprender",
     summaryEn:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "What survives when the knowledge you took years to acquire stops being worth anything: what transfers between fields is the way of learning.",
     summaryEs:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    date: "2026-12-08",
+      "Qué sobrevive cuando el conocimiento que tardaste años en adquirir deja de valer algo: lo que transfiere entre campos es la manera de aprender.",
+    date: "2026-12-10",
     category: "research",
-    tagsEn: ["lorem", "ipsum", "dolor"],
-    tagsEs: ["lorem", "ipsum", "dolor"],
-    relatedProject: "Lorem ipsum",
-  },
-  {
-    slug: "lorem-ipsum-2",
-    url: "articles/lorem-ipsum-2/",
-    cover: null,
-    titleEn: "Lorem ipsum dolor sit amet",
-    titleEs: "Lorem ipsum dolor sit amet",
-    summaryEn:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    summaryEs:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    date: "2026-12-05",
-    category: "research",
-    tagsEn: ["lorem", "ipsum", "dolor"],
-    tagsEs: ["lorem", "ipsum", "dolor"],
-    relatedProject: "Lorem ipsum",
-  },
-  {
-    slug: "lorem-ipsum-3",
-    url: "articles/lorem-ipsum-3/",
-    cover: null,
-    titleEn: "Lorem ipsum dolor sit amet",
-    titleEs: "Lorem ipsum dolor sit amet",
-    summaryEn:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    summaryEs:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-    date: "2026-11-24",
-    category: "research",
-    tagsEn: ["lorem", "ipsum", "dolor"],
-    tagsEs: ["lorem", "ipsum", "dolor"],
-    relatedProject: "Lorem ipsum",
+    tagsEn: ["Learning", "Study methods", "Programming", "Physiotherapy"],
+    tagsEs: ["Aprendizaje", "Métodos de estudio", "Programación", "Fisioterapia"],
+    relatedProject: "Mastery Roadmap",
   },
 ];
 
