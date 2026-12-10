@@ -40,7 +40,7 @@ const sections = [
   { id: "section-work", icon: "fa-code", labelEs: "Trabajo", labelEn: "Work" },
   { id: "section-skills", icon: "fa-microchip", labelEs: "Habilidades", labelEn: "Skills" },
   { id: "section-certifications", icon: "fa-award", labelEs: "Certificaciones", labelEn: "Certifications" },
-  { id: "section-research", icon: "fa-flask", labelEs: "Investigación", labelEn: "Research" },
+  { id: "section-research", icon: "fa-flask", labelEs: "Artículos", labelEn: "Articles" },
   { id: "section-about", icon: "fa-user", labelEs: "Sobre mí", labelEn: "About" },
   { id: "section-contact", icon: "fa-envelope", labelEs: "Contacto", labelEn: "Contact" },
 ];

@@ -1,50 +1,60 @@
 // cover: { src, altEs, altEn } or null. Null renders the typographic plate.
 // Images are ~1200px WebP, 16:10 crop-safe, centre-weighted.
+// category is the kind of piece; relatedProject carries provenance (its public/private status lives on the project record).
 const articles = [
   {
-    slug: "arena-model-evaluation",
-    url: "articles/arena-model-evaluation/",
+    slug: "lorem-ipsum-1",
+    url: "articles/lorem-ipsum-1/",
     cover: null,
-    titleEn: "Evaluating Local Models: Task Design and Judging Protocols",
-    titleEs: "Evaluar modelos locales: diseño de tareas y protocolos de juicio",
+    titleEn: "Lorem ipsum dolor sit amet",
+    titleEs: "Lorem ipsum dolor sit amet",
     summaryEn:
-      "How a private evaluation arena treats task design, acceptance criteria, and preserved failures as evidence rather than noise.",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     summaryEs:
-      "Cómo una arena privada de evaluación trata el diseño de tareas, los criterios de aceptación y los fallos preservados como evidencia, no como ruido.",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     date: "2026-12-08",
-    tags: ["local-ai", "evaluation", "benchmarks"],
-    relatedProject: "arena_f_ai",
+    category: "research",
+    tagsEn: ["lorem", "ipsum", "dolor"],
+    tagsEs: ["lorem", "ipsum", "dolor"],
+    relatedProject: "Lorem ipsum",
   },
   {
-    slug: "local-ai-workbench-and-agent-harness",
-    url: "articles/local-ai-workbench-and-agent-harness/",
+    slug: "lorem-ipsum-2",
+    url: "articles/lorem-ipsum-2/",
     cover: null,
-    titleEn: "A Local-AI Workbench: Routing, Context, and Skills",
-    titleEs: "Un workbench de IA local: enrutamiento, contexto y skills",
+    titleEn: "Lorem ipsum dolor sit amet",
+    titleEs: "Lorem ipsum dolor sit amet",
     summaryEn:
-      "Notes on local-model execution, model routing, context organization, and designing an agent harness around a single source of truth.",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     summaryEs:
-      "Notas sobre ejecución de modelos locales, enrutamiento de modelos, organización del contexto y diseño de un harness de agentes con una única fuente de verdad.",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     date: "2026-12-05",
-    tags: ["ia-local", "agentes", "contexto"],
-    relatedProject: "LLM workbench & agent harness",
+    category: "research",
+    tagsEn: ["lorem", "ipsum", "dolor"],
+    tagsEs: ["lorem", "ipsum", "dolor"],
+    relatedProject: "Lorem ipsum",
   },
   {
-    slug: "azaryahu-backtest-trustworthiness",
-    url: "articles/azaryahu-backtest-trustworthiness/",
+    slug: "lorem-ipsum-3",
+    url: "articles/lorem-ipsum-3/",
     cover: null,
-    titleEn: "Backtest Trustworthiness: Evidence Before Performance",
-    titleEs: "Confiabilidad del backtest: evidencia antes que rendimiento",
+    titleEn: "Lorem ipsum dolor sit amet",
+    titleEs: "Lorem ipsum dolor sit amet",
     summaryEn:
-      "How a private algorithmic-trading research system separates provenance, failure modes, and persistent-account simulation from performance claims.",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     summaryEs:
-      "Cómo un sistema privado de investigación de trading algorítmico separa la procedencia, los modos de fallo y la simulación de cuenta persistente de las afirmaciones de rendimiento.",
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     date: "2026-11-24",
-    tags: ["algorithmic-trading", "backtesting", "evidence"],
-    relatedProject: "Azaryahu",
+    category: "research",
+    tagsEn: ["lorem", "ipsum", "dolor"],
+    tagsEs: ["lorem", "ipsum", "dolor"],
+    relatedProject: "Lorem ipsum",
   },
 ];
 
 const sortedArticles = [...articles].sort((a, b) => b.date.localeCompare(a.date));
 
-export { articles, sortedArticles };
+// Filter order on the articles index; only categories present in the records are shown.
+const articleCategories = ["research", "books", "notes"];
+
+export { articles, sortedArticles, articleCategories };

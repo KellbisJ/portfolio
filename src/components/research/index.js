@@ -5,15 +5,20 @@ import { projectsMaterial } from "../projects/projects.data.js";
 import { resolveCover } from "../card/index.js";
 
 const TEXT = {
-  heading: { es: "Investigación", en: "Research" },
-  privateHeading: { es: "Sistemas privados / Informes públicos", en: "Private systems / Public reports" },
-  readReport: { es: "Leer informe", en: "Read report" },
-  allResearch: { es: "Toda la investigación", en: "All research" },
+  heading: { es: "Artículos", en: "Articles" },
+  privateHeading: { es: "Últimos escritos, incluidos informes de sistemas privados", en: "Latest writing, including reports from private systems" },
+  readArticle: { es: "Leer artículo", en: "Read article" },
+  allArticles: { es: "Todos los artículos", en: "All articles" },
   related: { es: "Relacionado", en: "Related" },
   privateSystem: { es: "Sistema privado", en: "Private system" },
   privateReport: { es: "Informe privado", en: "Private report" },
-  publicReport: { es: "Informe público", en: "Public report" },
-  publicReports: { es: "Informes públicos", en: "Public reports" },
+  articles: { es: "artículos", en: "articles" },
+};
+
+const CATEGORY_LABELS = {
+  research: { es: "Investigación", en: "Research" },
+  books: { es: "Libros", en: "Books" },
+  notes: { es: "Notas", en: "Notes" },
 };
 
 const privateProjects = projectsMaterial.filter(
@@ -48,6 +53,8 @@ const researchContent = () => {
     const isEs = (lang || selectedLanguage) === LANGUAGES.SPANISH;
     const langKey = isEs ? LANGUAGES.SPANISH : LANGUAGES.ENGLISH;
     const t = (key) => TEXT[key][isEs ? "es" : "en"];
+    const categoryLabel = (category) =>
+      CATEGORY_LABELS[category]?.[isEs ? "es" : "en"] ?? category;
     heading.textContent = t("heading");
     headMeta.textContent = t("privateHeading");
     body.innerHTML = "";
@@ -114,7 +121,7 @@ const researchContent = () => {
 
         const reportLabel = document.createElement("p");
         reportLabel.classList.add("research-entry__label");
-        reportLabel.textContent = t("publicReport");
+        reportLabel.textContent = categoryLabel(article.category);
         reportFacet.appendChild(reportLabel);
 
         const url = withLang(resolveUrl(article.url), isEs);
@@ -131,10 +138,11 @@ const researchContent = () => {
         reportSummary.textContent = isEs ? article.summaryEs : article.summaryEn;
         reportFacet.appendChild(reportSummary);
 
-        if (article.tags?.length) {
+        const articleTags = isEs ? article.tagsEs : article.tagsEn;
+        if (articleTags?.length) {
           const tagList = document.createElement("ul");
           tagList.classList.add("card__tags");
-          article.tags.forEach((tag) => {
+          articleTags.forEach((tag) => {
             const item = document.createElement("li");
             item.textContent = tag;
             tagList.appendChild(item);
@@ -150,7 +158,7 @@ const researchContent = () => {
         const link = document.createElement("a");
         link.classList.add("research-entry__pill");
         link.href = url;
-        link.appendChild(document.createTextNode(t("readReport")));
+        link.appendChild(document.createTextNode(t("readArticle")));
         const suffix = document.createElement("span");
         suffix.classList.add("visually-hidden");
         suffix.textContent = `${isEs ? " sobre" : " about"} ${project ? project.title : (isEs ? article.titleEs : article.titleEn)}`;
@@ -164,7 +172,7 @@ const researchContent = () => {
         const link = document.createElement("a");
         link.classList.add("research-entry__pill");
         link.href = withLang(resolveUrl(project.reportUrl), isEs);
-        link.appendChild(document.createTextNode(t("readReport")));
+        link.appendChild(document.createTextNode(t("readArticle")));
         const suffix = document.createElement("span");
         suffix.classList.add("visually-hidden");
         suffix.textContent = `${isEs ? " sobre" : " about"} ${project.title}`;
@@ -203,13 +211,13 @@ const researchContent = () => {
 
     const count = document.createElement("p");
     count.classList.add("research__count");
-    count.textContent = `${sortedArticles.length} ${t("publicReports")}`;
+    count.textContent = `${sortedArticles.length} ${t("articles")}`;
     footer.appendChild(count);
 
     const allLink = document.createElement("a");
     allLink.href = resolveUrl("articles/");
     allLink.classList.add("research__all");
-    allLink.textContent = `${t("allResearch")} →`;
+    allLink.textContent = `${t("allArticles")} →`;
     footer.appendChild(allLink);
 
     body.appendChild(footer);

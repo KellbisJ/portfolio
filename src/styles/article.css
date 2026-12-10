@@ -178,6 +178,15 @@ html[data-article-lang="en"] [data-article-lang="es"] {
 }
 
 /* Article index cards (rendered by articles-index.js) */
+.articles-filter {
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+
+.article-card[hidden] {
+  display: none;
+}
+
 .articles-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
