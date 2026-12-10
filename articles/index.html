@@ -1,63 +1,72 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Articles by Kellbis Salazar, in English and Spanish: technical research, book notes, and short updates." />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Articles — Kellbis Salazar" />
-    <meta property="og:description" content="Articles by Kellbis Salazar, in English and Spanish: technical research, book notes, and short updates." />
-    <meta property="og:url" content="https://kellbisj.github.io/portfolio/articles/" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Articles — Kellbis Salazar" />
-    <meta name="twitter:description" content="Articles by Kellbis Salazar, in English and Spanish: technical research, book notes, and short updates." />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@300..700&display=swap" />
-    <link rel="stylesheet" href="../src/styles/colors.css" />
-    <link rel="stylesheet" href="../src/styles/article.css" />
-    <link rel="stylesheet" href="../src/styles/card.css" />
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png" />
-    <title>Articles — Kellbis Salazar</title>
-  </head>
-  <body>
-    <div class="article-shell">
-      <header class="article-header">
-        <nav class="article-nav" aria-label="Article index">
-          <a href="../">Kellbis Salazar</a>
-          <a href="../#section-work">Work</a>
-          <a href="../#section-contact">Contact</a>
-        </nav>
-      </header>
 
-      <main>
-        <h1 class="article-title" id="articles-heading">Articles</h1>
-        <p id="articles-intro">
-          Research, reading notes, and short updates, in English and Spanish. Some reports come
-          from private systems and ship without code, credentials, or parameters. Pick a
-          category here, then use the ES/EN switch on the article page.
-        </p>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Articles by Kellbis Salazar, in English and Spanish: technical research, book notes, and short updates." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Articles — Kellbis Salazar" />
+  <meta property="og:description"
+    content="Articles by Kellbis Salazar, in English and Spanish: technical research, book notes, and short updates." />
+  <meta property="og:url" content="https://kellbisj.github.io/portfolio/articles/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Articles — Kellbis Salazar" />
+  <meta name="twitter:description"
+    content="Articles by Kellbis Salazar, in English and Spanish: technical research, book notes, and short updates." />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@300..700&display=swap" />
+  <link rel="stylesheet" href="../src/styles/colors.css" />
+  <link rel="stylesheet" href="../src/styles/article.css" />
+  <link rel="stylesheet" href="../src/styles/card.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png" />
+  <title>Articles — Kellbis Salazar</title>
+</head>
 
-        <div class="article-lang-toggle articles-filter" id="articles-filter" role="group" aria-label="Article category"></div>
-        <p class="visually-hidden" role="status" id="articles-filter-status"></p>
+<body>
+  <div class="article-shell">
+    <header class="article-header">
+      <nav class="article-nav" aria-label="Article index">
+        <a href="../">Kellbis Salazar</a>
+        <a href="../#section-work">Work</a>
+        <a href="../#section-contact">Contact</a>
+      </nav>
+    </header>
 
-        <div class="articles-list" id="articles-list"></div>
+    <main>
+      <h1 class="article-title" id="articles-heading">Articles</h1>
+      <p id="articles-intro">
+        Research, reading notes, and short updates, in English and Spanish. Some reports come
+        from private systems. Pick a
+        category here, then use the ES/EN switch on the article page.
+      </p>
 
-        <noscript>
-          <ul>
-            <li><a href="lorem-ipsum-1/">Lorem ipsum dolor sit amet</a></li>
-            <li><a href="lorem-ipsum-2/">Lorem ipsum dolor sit amet</a></li>
-            <li><a href="lorem-ipsum-3/">Lorem ipsum dolor sit amet</a></li>
-          </ul>
-        </noscript>
-      </main>
+      <div class="article-lang-toggle articles-filter" id="articles-filter" role="group" aria-label="Article category">
+      </div>
+      <p class="visually-hidden" role="status" id="articles-filter-status"></p>
 
-      <footer class="article-footer">
-        <p>
-          Contact: <a href="mailto:kellbisdevsw@gmail.com">kellbisdevsw@gmail.com</a> ·
-          <a href="https://github.com/KellbisJ" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
-        </p>
-      </footer>
-    </div>
+      <div class="articles-list" id="articles-list"></div>
 
-    <script type="module" src="../src/articles-index.js"></script>
-  </body>
+      <noscript>
+        <ul>
+          <li><a href="lorem-ipsum-1/">Lorem ipsum dolor sit amet</a></li>
+          <li><a href="lorem-ipsum-2/">Lorem ipsum dolor sit amet</a></li>
+          <li><a href="lorem-ipsum-3/">Lorem ipsum dolor sit amet</a></li>
+        </ul>
+      </noscript>
+    </main>
+
+    <footer class="article-footer">
+      <p>
+        Contact: <a href="mailto:kellbisdevsw@gmail.com">kellbisdevsw@gmail.com</a> ·
+        <a href="https://github.com/KellbisJ" target="_blank" rel="noopener noreferrer">GitHub<span
+            class="visually-hidden"> (opens in a new tab)</span></a>
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="../src/articles-index.js"></script>
+</body>
+
 </html>
