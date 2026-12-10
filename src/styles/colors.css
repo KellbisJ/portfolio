@@ -10,22 +10,24 @@
   --color-cell-border: #1a1d21;
   --color-cell-border-light: rgba(26, 29, 33, 0.2);
 
-  /* Accent — teal (brand) */
-  --color-active: #0a9396;
-  --color-active-hover: #087b7e;
-  --color-active-lighter: rgba(10, 147, 150, 0.08);
+  /* Accent — teal (brand). Text-safe values: active clears 4.5:1 on both
+     grounds and with white text; hover clears it with margin. */
+  --color-active: #066e70;
+  --color-active-hover: #055f63;
+  --color-active-lighter: rgba(6, 110, 112, 0.08);
 
   /* Surface effects */
   --color-silver-sheen: rgba(192, 192, 192, 0.15);
 
   /* Text */
   --color-text: #1a1d21;
-  --color-text-secondary: rgba(26, 29, 33, 0.6);
+  --color-text-secondary: rgba(26, 29, 33, 0.72);
   --color-text-on-dark: #f5f2ed;
   --color-text-on-active: #ffffff;
 
   /* Utility */
-  --color-copy-success: #16c47f;
+  --color-copy-success: #0a6e4a;
+  --color-on-dark-accent: #7dd3d8;
   --color-skeleton: #d4d0c8;
   --color-skeleton-lt: #e2dfd8;
 

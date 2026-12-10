@@ -1,16 +1,5 @@
 import { LANGUAGES } from "../../language/index.js";
 
-const projectTechIcons = {
-  html: "devicon-html5-plain-wordmark colored",
-  react: "devicon-react-original colored",
-  vitejs: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vitejs/vitejs-original.svg",
-  typescript: "devicon-typescript-plain colored",
-  tailwindcss: "devicon-tailwindcss-original colored",
-  expressjs: "devicon-express-original",
-  javascript: "devicon-javascript-plain colored",
-  css: "devicon-css3-plain-wordmark colored",
-};
-
 const projectsMaterial = [
   {
     title: "MoviesKS",
@@ -32,11 +21,11 @@ const projectsMaterial = [
       [LANGUAGES.ENGLISH]: "Live published site with public repository; a consumable catalogue of movies and series.",
     },
     technologies: {
-      React: projectTechIcons.react,
-      ViteJS: projectTechIcons.vitejs,
-      TypeScript: projectTechIcons.typescript,
-      TailwindCSS: projectTechIcons.tailwindcss,
-      ExpressJS: projectTechIcons.expressjs,
+      React: "",
+      ViteJS: "",
+      TypeScript: "",
+      TailwindCSS: "",
+      ExpressJS: "",
     },
 
     bgColor: "#DBEAFE",
@@ -63,10 +52,10 @@ const projectsMaterial = [
       [LANGUAGES.ENGLISH]: "Create, edit, and visualize mind maps with PNG/PDF export.",
     },
     technologies: {
-      JavaScript: projectTechIcons.javascript,
-      HTML: projectTechIcons.html,
-      CSS: projectTechIcons.css,
-      ViteJS: projectTechIcons.vitejs,
+      JavaScript: "",
+      HTML: "",
+      CSS: "",
+      ViteJS: "",
     },
     bgColor: "#1E293B",
   },
@@ -91,10 +80,10 @@ const projectsMaterial = [
       [LANGUAGES.ENGLISH]: "Public personal-brand website for the artist [Rospercussion].",
     },
     technologies: {
-      React: projectTechIcons.react,
-      TypeScript: projectTechIcons.typescript,
-      TailwindCSS: projectTechIcons.tailwindcss,
-      ViteJS: projectTechIcons.vitejs,
+      React: "",
+      TypeScript: "",
+      TailwindCSS: "",
+      ViteJS: "",
     },
 
     bgColor: "#3B82F6",
@@ -119,7 +108,7 @@ const projectsMaterial = [
       [LANGUAGES.SPANISH]: "Blog público para documentar el aprendizaje de inglés.",
       [LANGUAGES.ENGLISH]: "Public blog documenting English learning.",
     },
-    technologies: { React: projectTechIcons.react, TypeScript: projectTechIcons.typescript, TailwindCSS: projectTechIcons.tailwindcss, ViteJS: projectTechIcons.vite },
+    technologies: { React: "", TypeScript: "", TailwindCSS: "", ViteJS: "" },
     bgColor: "linear-gradient(to right, #4299e1, #9f7aea, #f56565)",
   },
   {
@@ -154,4 +143,4 @@ const projectsMaterial = [
   },
 ];
 
-export { projectsMaterial, projectTechIcons };
+export { projectsMaterial };

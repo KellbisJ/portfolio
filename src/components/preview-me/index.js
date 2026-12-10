@@ -21,6 +21,8 @@ const createPreviewMe = () => {
 
   const avatarImg = imgCreatorDisplayer("meImg", previewMeImgUrl, contentImg, imgLoadingSkeletonPulse);
   avatarImg.alt = "Portrait of Kellbis Salazar";
+  avatarImg.loading = "eager";
+  avatarImg.fetchPriority = "high";
 
   const myName = document.createElement("h1");
   myName.classList.add("my__name");
@@ -32,6 +34,8 @@ const createPreviewMe = () => {
   const socialWrap = document.createElement("div");
   socialWrap.classList.add("hero__social");
 
+  const socialLinkEls = [];
+
   previewContentMeSocialMediaBox.forEach((socialMediaLink) => {
       const aElement = document.createElement("a");
       aElement.href = socialMediaLink.url;
@@ -39,17 +43,24 @@ const createPreviewMe = () => {
       aElement.rel = "noopener noreferrer";
       aElement.classList.add("social-media-element");
 
+      aElement.setAttribute(
+        "aria-label",
+        selectedLanguage === LANGUAGES.SPANISH ? socialMediaLink.labelEs : socialMediaLink.labelEn
+      );
+
       const icon = document.createElement("i");
-      icon.classList.add(socialMediaLink.icon);
+      icon.classList.add(...socialMediaLink.icon.split(" "));
+      icon.setAttribute("aria-hidden", "true");
 
       aElement.appendChild(icon);
+      socialLinkEls.push({ el: aElement, link: socialMediaLink });
       socialWrap.appendChild(aElement);
     });
 
   const emailCopyElement = document.createElement("button");
   emailCopyElement.classList.add("social-media-element", "email__copy");
 
-  const copiedMailText = document.createElement("p");
+  const copiedMailText = document.createElement("span");
   copiedMailText.classList.add("copy-mail-text", "hidden");
   copiedMailText.id = "copyMailPreview";
   copiedMailText.ariaLive = "polite";
@@ -57,16 +68,18 @@ const createPreviewMe = () => {
   const mailICon = document.createElement("i");
   mailICon.classList.add(...previewMeIcons.mailIcon);
   mailICon.id = "mailIcon";
+  mailICon.setAttribute("aria-hidden", "true");
 
   const inputMailField = document.createElement("input");
   inputMailField.type = "text";
   inputMailField.value = SITE.email;
+  inputMailField.tabIndex = -1;
   inputMailField.style = "position: absolute; left: -9999px";
 
   emailCopyElement.appendChild(copiedMailText);
   emailCopyElement.appendChild(mailICon);
-  emailCopyElement.appendChild(inputMailField);
   socialWrap.appendChild(emailCopyElement);
+  socialWrap.appendChild(inputMailField);
 
   emailCopyElement.addEventListener("click", () => {
     copyFieldText(inputMailField, emailCopyElement, copiedMailText);
@@ -116,10 +129,14 @@ const createPreviewMe = () => {
       contentMeDescription.textContent = previewMeContentMeTranlations.contentMe_ES.contentMeText_ES;
       contactAction.textContent = previewMeContentMeTranlations.contentMe_ES.contactAction_ES;
       workAction.textContent = previewMeContentMeTranlations.contentMe_ES.viewWorkAction_ES;
+      emailCopyElement.setAttribute("aria-label", previewMeContentMeTranlations.contentMe_ES.copyEmail_ES);
+      socialLinkEls.forEach(({ el, link }) => el.setAttribute("aria-label", link.labelEs));
     } else if (lang === LANGUAGES.ENGLISH) {
       contentMeDescription.textContent = previewMeContentMeTranlations.contentMe_EN.contentMeText_EN;
       contactAction.textContent = previewMeContentMeTranlations.contentMe_EN.contactAction_EN;
       workAction.textContent = previewMeContentMeTranlations.contentMe_EN.viewWorkAction_EN;
+      emailCopyElement.setAttribute("aria-label", previewMeContentMeTranlations.contentMe_EN.copyEmail_EN);
+      socialLinkEls.forEach(({ el, link }) => el.setAttribute("aria-label", link.labelEn));
     }
   };
 

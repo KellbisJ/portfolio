@@ -34,9 +34,17 @@ const projectsContent = () => {
       bgWrap.classList.add("project-poster__bg");
 
       const bgImg = new Image();
-      bgImg.src = project.imageBackground || project.imageCard || "";
+      const bgSrc = project.imageBackground || project.imageCard || "";
+      bgImg.src = bgSrc;
+      if (bgSrc.includes("ik.imagekit.io")) {
+        bgImg.srcset = `${bgSrc}&tr=w-480 480w, ${bgSrc}&tr=w-800 800w, ${bgSrc}&tr=w-1200 1200w`;
+        bgImg.sizes = "(max-width: 640px) 240px, 300px";
+      }
       bgImg.alt = "";
       bgImg.loading = "lazy";
+      bgImg.decoding = "async";
+      bgImg.width = 800;
+      bgImg.height = 1000;
       bgWrap.appendChild(bgImg);
 
       const overlay = document.createElement("div");
@@ -97,6 +105,10 @@ const projectsContent = () => {
         liveIcon.setAttribute("aria-hidden", "true");
         liveLink.appendChild(liveIcon);
         liveLink.append(` ${selectedLanguage === LANGUAGES.SPANISH ? "Ver proyecto" : "Live"}`);
+        const liveNote = document.createElement("span");
+        liveNote.classList.add("visually-hidden");
+        liveNote.textContent = selectedLanguage === LANGUAGES.SPANISH ? " (se abre en una pestaña nueva)" : " (opens in a new tab)";
+        liveLink.appendChild(liveNote);
         linksWrap.appendChild(liveLink);
       }
 
@@ -111,6 +123,10 @@ const projectsContent = () => {
         codeIcon.setAttribute("aria-hidden", "true");
         codeLink.appendChild(codeIcon);
         codeLink.append(" Code");
+        const codeNote = document.createElement("span");
+        codeNote.classList.add("visually-hidden");
+        codeNote.textContent = selectedLanguage === LANGUAGES.SPANISH ? " (se abre en una pestaña nueva)" : " (opens in a new tab)";
+        codeLink.appendChild(codeNote);
         linksWrap.appendChild(codeLink);
       }
 

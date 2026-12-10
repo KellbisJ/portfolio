@@ -3,6 +3,19 @@ import {
   LANGUAGE_STORAGE_KEY,
   selectedLanguage,
 } from "./language/index.js";
+import { SITE } from "./data/site.data.js";
+import { runLanguageTransition } from "./language/transition.js";
+
+// Static footers duplicate SITE as a no-JS fallback; keep them in sync.
+document.querySelectorAll('.article-footer a[href^="mailto:"]').forEach((a) => {
+  a.href = `mailto:${SITE.email}`;
+  a.textContent = SITE.email;
+});
+document
+  .querySelectorAll('.article-footer a[href="https://github.com/KellbisJ"]')
+  .forEach((a) => {
+    a.href = SITE.githubUrl;
+  });
 
 const sections = [...document.querySelectorAll("section[data-article-lang]")];
 const toggles = [...document.querySelectorAll("[data-article-toggle]")];
@@ -22,7 +35,10 @@ if (sections.length) {
     return codeOf(selectedLanguage);
   };
 
+  let currentCode = null;
+
   const apply = (code) => {
+    currentCode = code;
     document.documentElement.dataset.articleLang = code;
     document.documentElement.lang = code;
 
@@ -60,7 +76,34 @@ if (sections.length) {
   };
 
   toggles.forEach((button) => {
-    button.addEventListener("click", () => apply(button.dataset.articleToggle));
+    button.addEventListener("click", () => {
+      const code = button.dataset.articleToggle;
+      if (code === currentCode) {
+        apply(code);
+        return;
+      }
+      const visibleSection = sections.find(
+        (section) => section.dataset.articleLang === currentCode
+      );
+      runLanguageTransition(
+        () => {
+          apply(code);
+          // The clicked toggle hides with its section; land focus on the
+          // same-language toggle in the incoming section.
+          sections
+            .find((section) => section.dataset.articleLang === code)
+            ?.querySelector(`[data-article-toggle="${code}"]`)
+            ?.focus({ preventScroll: true });
+        },
+        {
+          exitTargets: visibleSection ? [visibleSection] : [],
+          enterTargets: sections.filter(
+            (section) => section.dataset.articleLang === code
+          ),
+          toEnglish: code === "en",
+        }
+      );
+    });
   });
 
   apply(resolveInitial());

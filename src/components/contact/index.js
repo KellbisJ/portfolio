@@ -46,7 +46,9 @@ const contactContent = () => {
   const hiddenInput = document.createElement("input");
   hiddenInput.type = "text";
   hiddenInput.value = SITE.email;
-  hiddenInput.setAttribute("aria-hidden", "true");
+  hiddenInput.readOnly = true;
+  hiddenInput.tabIndex = -1;
+  hiddenInput.setAttribute("aria-label", "Email address");
   hiddenInput.style.position = "absolute";
   hiddenInput.style.left = "-9999px";
 
@@ -83,6 +85,10 @@ const contactContent = () => {
     copyButton.textContent = t("copyEmail");
     copiedText.textContent = t("copied");
     mailLink.setAttribute("aria-label", `${t("writeEmail")}: ${SITE.email}`);
+    githubLink.setAttribute(
+      "aria-label",
+      isEs ? "GitHub (se abre en una pestaña nueva)" : "GitHub (opens in a new tab)"
+    );
   };
 
   render();

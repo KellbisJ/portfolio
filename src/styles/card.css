@@ -56,7 +56,7 @@
 
 .card__meta {
   font-family: var(--font-display);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -83,6 +83,8 @@
 
 .card__title a.card-link:focus-visible {
   outline: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .card a.card-link::after {
@@ -126,7 +128,7 @@
 
 .card__tags li {
   font-family: var(--font-display);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -146,14 +148,16 @@
 
 .card__link {
   font-family: var(--font-display);
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-text);
   text-decoration: none;
   border-bottom: 1px solid var(--color-active);
-  padding-bottom: 2px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   white-space: nowrap;
 }
 
@@ -204,5 +208,11 @@
 
   .card__footer {
     margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
   }
 }

@@ -81,7 +81,7 @@ const researchContent = () => {
         systemLabel.textContent = t("privateSystem");
         systemFacet.appendChild(systemLabel);
 
-        const systemTitle = document.createElement("h4");
+        const systemTitle = document.createElement("h3");
         systemTitle.classList.add("research-entry__sys");
         systemTitle.textContent = project.title;
         systemFacet.appendChild(systemTitle);
@@ -118,7 +118,7 @@ const researchContent = () => {
         reportFacet.appendChild(reportLabel);
 
         const url = withLang(resolveUrl(article.url), isEs);
-        const reportTitle = document.createElement("h4");
+        const reportTitle = document.createElement("h3");
         reportTitle.classList.add("research-entry__report-title");
         const reportLink = document.createElement("a");
         reportLink.href = url;

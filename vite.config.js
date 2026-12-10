@@ -19,6 +19,7 @@ if (existsSync(articlesDir)) {
 }
 
 const articlesIndexHtml = resolve(articlesDir, "index.html");
+const notFoundHtml = resolve(root, "404.html");
 
 export default defineConfig({
   base: "/portfolio/",
@@ -29,6 +30,7 @@ export default defineConfig({
       input: {
         main: resolve(root, "index.html"),
         ...(existsSync(articlesIndexHtml) ? { articles: articlesIndexHtml } : {}),
+        ...(existsSync(notFoundHtml) ? { 404: notFoundHtml } : {}),
         ...articleInputs,
       },
     },

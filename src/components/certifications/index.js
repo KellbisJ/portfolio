@@ -71,6 +71,7 @@ const certificationsContent = () => {
     list.classList.add("cert-stage__list");
     list.setAttribute("role", "group");
     list.setAttribute("aria-label", t("heading"));
+    list.tabIndex = 0;
     viewer.appendChild(list);
 
     certifications.forEach((certification, index) => {
@@ -95,9 +96,15 @@ const certificationsContent = () => {
         const doc = document.createElement("img");
         doc.classList.add("cert-stage__doc");
         doc.src = cover.src;
+        if (cover.src.includes("ik.imagekit.io")) {
+          doc.srcset = `${cover.src}&tr=w-700 700w, ${cover.src}&tr=w-1200 1200w`;
+          doc.sizes = "(max-width: 760px) 90vw, 620px";
+        }
         doc.alt = cover.alt || "";
         doc.loading = "lazy";
         doc.decoding = "async";
+        doc.width = 700;
+        doc.height = 437;
         slide.appendChild(doc);
       } else {
         const plate = document.createElement("div");
@@ -135,7 +142,7 @@ const certificationsContent = () => {
       );
       const suffix = document.createElement("span");
       suffix.classList.add("visually-hidden");
-      suffix.textContent = ` — ${title}, ${certification.year}`;
+      suffix.textContent = ` — ${title}, ${certification.year} (${isEs ? "se abre en una pestaña nueva" : "opens in a new tab"})`;
       verifyLink.appendChild(suffix);
       verifyLink.appendChild(document.createTextNode(" →"));
       caption.appendChild(verifyLink);

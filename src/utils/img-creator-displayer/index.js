@@ -28,10 +28,8 @@ function imgCreatorDisplayer(clasz, src, container, skeleton) {
   img.onload = () => {
     if (timeout) clearTimeout(timeout);
 
-    timeout = setTimeout(() => {
-      removeSkeleton();
-      requestAnimationFrame(() => img.classList.remove("hidden"));
-    }, 300);
+    removeSkeleton();
+    requestAnimationFrame(() => img.classList.remove("hidden"));
   };
 
   img.onerror = () => {

@@ -4,6 +4,18 @@ import "./styles/card.css";
 import { sortedArticles } from "./data/articles.data.js";
 import { createCard, resolveCover } from "./components/card/index.js";
 import { LANGUAGES, selectedLanguage } from "./language/index.js";
+import { SITE } from "./data/site.data.js";
+
+// Static footer duplicates SITE as a no-JS fallback; keep it in sync.
+document.querySelectorAll('.article-footer a[href^="mailto:"]').forEach((a) => {
+  a.href = `mailto:${SITE.email}`;
+  a.textContent = SITE.email;
+});
+document
+  .querySelectorAll('.article-footer a[href="https://github.com/KellbisJ"]')
+  .forEach((a) => {
+    a.href = SITE.githubUrl;
+  });
 
 const isEs = selectedLanguage === LANGUAGES.SPANISH;
 

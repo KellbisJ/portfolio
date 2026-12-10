@@ -4,19 +4,52 @@ import { languageEmitter } from "../../language/eventEmitter.js";
 const translateMenu = (translateBtn, langLabel) => {
   const menu = document.createElement("div");
   menu.classList.add("translate-menu");
+  menu.id = "translate-menu";
+  menu.hidden = true;
+
+  translateBtn.setAttribute("aria-haspopup", "true");
+  translateBtn.setAttribute("aria-expanded", "false");
+  translateBtn.setAttribute("aria-controls", menu.id);
 
   let isOpen = false;
 
+  const closeMenu = (returnFocus = false) => {
+    isOpen = false;
+    menu.classList.remove("open");
+    menu.hidden = true;
+    translateBtn.setAttribute("aria-expanded", "false");
+    if (returnFocus) translateBtn.focus({ preventScroll: true });
+  };
+
+  const openMenu = () => {
+    isOpen = true;
+    menu.classList.add("open");
+    menu.hidden = false;
+    translateBtn.setAttribute("aria-expanded", "true");
+  };
+
   translateBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    isOpen = !isOpen;
-    menu.classList.toggle("open", isOpen);
+    if (isOpen) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isOpen) closeMenu(true);
   });
 
   const updateLabel = () => {
+    const isEs = selectedLanguage === LANGUAGES.SPANISH;
     if (langLabel) {
-      langLabel.textContent = selectedLanguage === LANGUAGES.SPANISH ? "ES" : "EN";
+      langLabel.textContent = isEs ? "ES" : "EN";
     }
+    translateBtn.setAttribute(
+      "aria-label",
+      isEs ? "ES — Cambiar idioma" : "EN — Change language"
+    );
   };
 
   const langConfig = [
@@ -26,6 +59,7 @@ const translateMenu = (translateBtn, langLabel) => {
 
   langConfig.forEach((lang) => {
       const btn = document.createElement("button");
+      btn.type = "button";
       btn.textContent = lang.label;
 
       if (selectedLanguage === lang.key) {
@@ -35,9 +69,8 @@ const translateMenu = (translateBtn, langLabel) => {
 
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
+        closeMenu(true);
         if (selectedLanguage !== lang.key) {
-          menu.classList.remove("open");
-          isOpen = false;
           setSelectedLanguage(lang.key);
         }
       });
@@ -45,12 +78,11 @@ const translateMenu = (translateBtn, langLabel) => {
       menu.appendChild(btn);
     });
 
-  translateBtn.appendChild(menu);
+  translateBtn.parentElement.appendChild(menu);
 
   document.addEventListener("click", (e) => {
     if (!translateBtn.contains(e.target) && !menu.contains(e.target)) {
-      menu.classList.remove("open");
-      isOpen = false;
+      closeMenu();
     }
   });
 

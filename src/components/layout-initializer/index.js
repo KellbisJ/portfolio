@@ -16,6 +16,7 @@ const body = document.body;
 const LAYOUT = document.createElement("main");
 LAYOUT.classList.add("layout", "layout-hidden");
 LAYOUT.id = "main-content";
+LAYOUT.tabIndex = -1;
 
 // Ruled nav bar
 const stickyNav = document.createElement("nav");
@@ -66,30 +67,42 @@ sections.forEach((section) => {
     e.preventDefault();
     const target = document.getElementById(section.id);
     if (target) {
+      window.history.pushState(null, "", `#${section.id}`);
       target.scrollIntoView({ behavior: "smooth" });
+      target.focus({ preventScroll: true });
     }
-    Object.values(navLinkElements).forEach((el) => el.classList.remove("active"));
+    Object.values(navLinkElements).forEach((el) => {
+      el.classList.remove("active");
+      el.removeAttribute("aria-current");
+    });
     link.classList.add("active");
+    link.setAttribute("aria-current", "true");
   });
 
   navLinks.appendChild(link);
   navLinkElements[section.id] = link;
 });
 
-// Language toggle in nav
+// Language toggle in nav — wrapper owns the menu so no interactive
+// element is ever nested inside the toggle button.
+const translateWrap = document.createElement("div");
+translateWrap.classList.add("sticky-nav__translate-wrap");
+
 const translateBtn = document.createElement("button");
 translateBtn.classList.add("sticky-nav__translate");
-translateBtn.ariaLabel = "Change Language";
+translateBtn.type = "button";
 
 const translateIcon = document.createElement("i");
 translateIcon.classList.add("fa-solid", "fa-language");
+translateIcon.setAttribute("aria-hidden", "true");
 
 const langText = document.createElement("span");
 langText.classList.add("lang-label");
 langText.textContent = "ES";
 
 translateBtn.append(translateIcon, langText);
-navLinks.appendChild(translateBtn);
+translateWrap.appendChild(translateBtn);
+navLinks.appendChild(translateWrap);
 
 stickyNav.appendChild(navLinks);
 LAYOUT.appendChild(stickyNav);
@@ -97,6 +110,7 @@ LAYOUT.appendChild(stickyNav);
 const makeSection = (id, className, contentEl) => {
   const section = document.createElement("section");
   section.id = id;
+  section.tabIndex = -1;
   section.classList.add(className);
   contentEl.style.width = "100%";
   section.appendChild(contentEl);
@@ -128,6 +142,8 @@ const updateFooterAndNav = (lang) => {
   document.querySelectorAll(".nav-link__text").forEach((el) => {
     el.textContent = isEs ? el.dataset.labelEs : el.dataset.labelEn;
   });
+  const skipLink = document.querySelector(".skip-link");
+  if (skipLink) skipLink.textContent = isEs ? "Saltar al contenido" : "Skip to content";
 };
 updateFooterAndNav();
 languageEmitter.on("languageChanged", updateFooterAndNav);
@@ -167,6 +183,11 @@ const observer = new IntersectionObserver((entries) => {
         const el = navLinkElements[key];
         if (el) {
           el.classList.toggle("active", key === sectionId);
+          if (key === sectionId) {
+            el.setAttribute("aria-current", "true");
+          } else {
+            el.removeAttribute("aria-current");
+          }
         }
       });
     }

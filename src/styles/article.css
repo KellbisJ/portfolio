@@ -12,7 +12,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-active, #0a9396);
+  outline: 2px solid var(--color-active, #066e70);
   outline-offset: 2px;
 }
 
@@ -43,12 +43,14 @@ body {
   color: var(--color-text, #1a1d21);
   text-decoration: none;
   border-bottom: 2px solid transparent;
-  padding-bottom: 2px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 .article-nav a:hover {
-  color: var(--color-active, #0a9396);
-  border-bottom-color: var(--color-active, #0a9396);
+  color: var(--color-active, #066e70);
+  border-bottom-color: var(--color-active, #066e70);
 }
 
 html[data-article-lang="es"] [data-article-lang="en"],
@@ -64,20 +66,23 @@ html[data-article-lang="en"] [data-article-lang="es"] {
 
 .article-lang-toggle button {
   font-family: var(--font-display, "Space Grotesk", sans-serif);
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-text, #1a1d21);
   background: transparent;
   border: 1px solid var(--color-rule, #1a1d21);
-  padding: 3px 10px;
+  padding: 6px 12px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
   cursor: pointer;
 }
 
 .article-lang-toggle button:hover {
-  color: var(--color-active, #0a9396);
-  border-color: var(--color-active, #0a9396);
+  color: var(--color-active, #066e70);
+  border-color: var(--color-active, #066e70);
 }
 
 .article-lang-toggle button.is-active {
@@ -87,11 +92,11 @@ html[data-article-lang="en"] [data-article-lang="es"] {
 
 .article-meta {
   font-family: var(--font-display, "Space Grotesk", sans-serif);
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-active, #0a9396);
+  color: var(--color-active, #066e70);
   margin: 16px 0 8px;
 }
 
@@ -114,7 +119,7 @@ html[data-article-lang="en"] [data-article-lang="es"] {
 
 .article-tags li {
   font-family: var(--font-display, "Space Grotesk", sans-serif);
-  font-size: 0.6rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -145,7 +150,7 @@ html[data-article-lang="en"] [data-article-lang="es"] {
 }
 
 .article-body a {
-  color: var(--color-active, #087b7e);
+  color: var(--color-active, #055f63);
   text-underline-offset: 3px;
 }
 
@@ -168,7 +173,7 @@ html[data-article-lang="en"] [data-article-lang="es"] {
 }
 
 .article-footer a {
-  color: var(--color-active, #087b7e);
+  color: var(--color-active, #055f63);
   font-weight: 600;
 }
 
@@ -178,4 +183,16 @@ html[data-article-lang="en"] [data-article-lang="es"] {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 16px;
   margin-top: 32px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
