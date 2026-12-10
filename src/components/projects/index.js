@@ -16,22 +16,98 @@ const projectsContent = () => {
   shelf.tabIndex = 0;
   CONTENT_PROJECTS.appendChild(shelf);
 
+  const posterCount = projectsMaterial.filter(
+    (project) => project.visibility !== "private-report"
+  ).length;
+
+  const controls = document.createElement("div");
+  controls.classList.add("project-shelf-controls");
+
+  const prevButton = document.createElement("button");
+  prevButton.type = "button";
+  prevButton.classList.add("project-shelf-btn");
+  prevButton.innerHTML = '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>';
+
+  const nextButton = document.createElement("button");
+  nextButton.type = "button";
+  nextButton.classList.add("project-shelf-btn");
+  nextButton.innerHTML = '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
+
+  const ticks = document.createElement("div");
+  ticks.classList.add("project-shelf-ticks");
+  ticks.setAttribute("aria-hidden", "true");
+
+  const tickElements = Array.from({ length: posterCount }, () => {
+    const tick = document.createElement("span");
+    tick.classList.add("project-shelf-tick");
+    ticks.appendChild(tick);
+    return tick;
+  });
+
+  const counter = document.createElement("span");
+  counter.classList.add("project-shelf-count");
+  counter.setAttribute("aria-hidden", "true");
+
+  controls.append(prevButton, nextButton, ticks, counter);
+  CONTENT_PROJECTS.appendChild(controls);
+
+  const scrollStep = () => {
+    const poster = shelf.querySelector(".project-poster");
+    if (!poster) return 0;
+    const gap = Number.parseFloat(getComputedStyle(shelf).columnGap) || 0;
+    return poster.getBoundingClientRect().width + gap;
+  };
+
+  const updateControls = () => {
+    const step = scrollStep();
+    const maxScroll = shelf.scrollWidth - shelf.clientWidth;
+    const index =
+      step > 0 ? Math.min(posterCount - 1, Math.round(shelf.scrollLeft / step)) : 0;
+    tickElements.forEach((tick, tickIndex) => {
+      tick.classList.toggle("is-active", tickIndex === index);
+    });
+    counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(posterCount).padStart(2, "0")}`;
+    prevButton.disabled = shelf.scrollLeft <= 8;
+    nextButton.disabled = shelf.scrollLeft >= maxScroll - 8;
+  };
+
+  const scrollShelf = (direction) => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    shelf.scrollBy({
+      left: direction * scrollStep(),
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
+
+  prevButton.addEventListener("click", () => scrollShelf(-1));
+  nextButton.addEventListener("click", () => scrollShelf(1));
+  shelf.addEventListener("scroll", updateControls, { passive: true });
+  window.addEventListener("resize", updateControls);
+
   const createProjectElements = () => {
     shelf.innerHTML = "";
     const headingText =
       selectedLanguage === LANGUAGES.SPANISH ? "Trabajo seleccionado" : "Selected Work";
     sectionHeading.textContent = headingText;
     shelf.setAttribute("aria-label", headingText);
+    prevButton.setAttribute(
+      "aria-label",
+      selectedLanguage === LANGUAGES.SPANISH ? "Proyecto anterior" : "Previous project"
+    );
+    nextButton.setAttribute(
+      "aria-label",
+      selectedLanguage === LANGUAGES.SPANISH ? "Proyecto siguiente" : "Next project"
+    );
+    requestAnimationFrame(updateControls);
 
     projectsMaterial
       .filter((project) => project.visibility !== "private-report")
       .forEach((project) => {
       const poster = document.createElement("article");
       poster.classList.add("project-poster");
-      poster.style.backgroundColor = project.bgColor || "var(--color-ground)";
 
-      const bgWrap = document.createElement("div");
-      bgWrap.classList.add("project-poster__bg");
+      const media = document.createElement("div");
+      media.classList.add("project-poster__media");
 
       const bgImg = new Image();
       const bgSrc = project.imageBackground || project.imageCard || "";
@@ -44,52 +120,30 @@ const projectsContent = () => {
       bgImg.loading = "lazy";
       bgImg.decoding = "async";
       bgImg.width = 800;
-      bgImg.height = 1000;
-      bgWrap.appendChild(bgImg);
+      bgImg.height = 500;
+      media.appendChild(bgImg);
 
-      const overlay = document.createElement("div");
-      overlay.classList.add("project-poster__overlay");
+      const caption = document.createElement("div");
+      caption.classList.add("project-poster__caption");
 
-      const content = document.createElement("div");
-      content.classList.add("project-poster__body");
-
-      if (project.role) {
-        const roleP = document.createElement("p");
-        roleP.classList.add("project-poster__role");
-        roleP.textContent = project.role[selectedLanguage];
-        content.appendChild(roleP);
-      }
-
-      const header = document.createElement("div");
-      header.classList.add("project-poster__header");
       const title = document.createElement("h3");
+      title.classList.add("project-poster__title");
       title.textContent = project.title;
-      header.appendChild(title);
-      content.appendChild(header);
-
-      const desc = document.createElement("div");
-      desc.classList.add("project-poster__desc");
-      const descP = document.createElement("p");
-      descP.textContent = project.descriptions[selectedLanguage];
-      desc.appendChild(descP);
-      content.appendChild(desc);
+      caption.appendChild(title);
 
       if (project.outcome) {
         const outcomeP = document.createElement("p");
         outcomeP.classList.add("project-poster__outcome");
         outcomeP.textContent = project.outcome[selectedLanguage];
-        content.appendChild(outcomeP);
+        caption.appendChild(outcomeP);
       }
+
+      const foot = document.createElement("div");
+      foot.classList.add("project-poster__foot");
 
       const techWrap = document.createElement("div");
       techWrap.classList.add("project-poster__tech");
-
-      Object.keys(project.technologies).forEach((tech) => {
-        const tag = document.createElement("span");
-        tag.textContent = tech;
-        techWrap.appendChild(tag);
-      });
-      content.appendChild(techWrap);
+      techWrap.textContent = Object.keys(project.technologies).join(" · ");
 
       const linksWrap = document.createElement("div");
       linksWrap.classList.add("project-poster__links");
@@ -142,11 +196,12 @@ const projectsContent = () => {
         linksWrap.appendChild(reportLink);
       }
 
-      content.appendChild(linksWrap);
+      foot.appendChild(techWrap);
+      foot.appendChild(linksWrap);
+      caption.appendChild(foot);
 
-      poster.appendChild(bgWrap);
-      poster.appendChild(overlay);
-      poster.appendChild(content);
+      poster.appendChild(media);
+      poster.appendChild(caption);
       shelf.appendChild(poster);
     });
   };
