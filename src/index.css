@@ -1057,15 +1057,21 @@ h2 {
 
 .research-entry__facet--report-only {
   grid-column: 2 / -1;
+  max-width: 500px;
 }
 
 .research-entry__media {
-  display: block;
-  width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
+  overflow: hidden;
   border: 1px solid var(--color-rule);
   margin: 0 0 var(--space-md);
+}
+
+.research-entry__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .research-entry__label {

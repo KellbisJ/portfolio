@@ -29,14 +29,16 @@ const createCard = ({
   card.classList.add("card", ...className.split(" ").filter(Boolean));
 
   if (cover?.src) {
-    const media = document.createElement("img");
+    const media = document.createElement("div");
     media.classList.add("card__media");
-    media.src = cover.src;
-    media.alt = cover.alt || "";
-    if (cover.width) media.width = cover.width;
-    if (cover.height) media.height = cover.height;
-    media.loading = "lazy";
-    media.decoding = "async";
+    const image = document.createElement("img");
+    image.src = cover.src;
+    image.alt = cover.alt || "";
+    if (cover.width) image.width = cover.width;
+    if (cover.height) image.height = cover.height;
+    image.loading = "lazy";
+    image.decoding = "async";
+    media.appendChild(image);
     card.appendChild(media);
   } else {
     const plate = document.createElement("div");

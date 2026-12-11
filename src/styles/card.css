@@ -16,25 +16,29 @@
 }
 
 .card__media {
-  display: block;
-  width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
+  min-height: 62.5cqw;
+  overflow: hidden;
   border-bottom: 1px solid var(--color-rule);
   background: var(--color-ground-alt);
+}
+
+.card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .card__plate {
   display: flex;
   align-items: center;
   padding: var(--space-md);
-  background-image: repeating-linear-gradient(
-    180deg,
-    transparent 0,
-    transparent 13px,
-    rgba(26, 29, 33, 0.09) 13px,
-    rgba(26, 29, 33, 0.09) 14px
-  );
+  background-image: repeating-linear-gradient(180deg,
+      transparent 0,
+      transparent 13px,
+      rgba(26, 29, 33, 0.09) 13px,
+      rgba(26, 29, 33, 0.09) 14px);
 }
 
 .card__plate-text {
@@ -178,6 +182,7 @@
 }
 
 @container (max-width: 340px) {
+
   .card__header,
   .card__content,
   .card__footer {
@@ -197,9 +202,10 @@
 }
 
 @supports (grid-template-rows: subgrid) {
-  .research-grid > .card,
-  .articles-list > .card,
-  .cert-grid > .card {
+
+  .research-grid>.card,
+  .articles-list>.card,
+  .cert-grid>.card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: subgrid;

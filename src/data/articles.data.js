@@ -2,7 +2,9 @@ const articles = [
   {
     slug: "what-survives-the-way-of-learning",
     url: "articles/what-survives-the-way-of-learning/",
-    cover: null,
+    cover: {
+      src: "https://ik.imagekit.io/137/Portfolio/1449c7c8fe31ccadb8911b7ac7f68408.jpg?updatedAt=1796995142353",
+    },
     titleEn: "What Survives: The Way of Learning",
     titleEs: "Lo que sobrevive: la manera de aprender",
     summaryEn:
