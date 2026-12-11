@@ -137,8 +137,8 @@ const updateFooterAndNav = (lang) => {
   const isEs = (lang || selectedLanguage) === LANGUAGES.SPANISH;
   const year = new Date().getFullYear();
   footerText.textContent = isEs
-    ? `© ${year} Kellbis Salazar · Hecho con HTML, CSS y JavaScript`
-    : `© ${year} Kellbis Salazar · Made with HTML, CSS, and JavaScript`;
+    ? `© ${year} Kellbis Salazar`
+    : `© ${year} Kellbis Salazar`;
   document.querySelectorAll(".nav-link__text").forEach((el) => {
     el.textContent = isEs ? el.dataset.labelEs : el.dataset.labelEn;
   });
