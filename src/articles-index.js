@@ -5,6 +5,7 @@ import { sortedArticles, articleCategories } from "./data/articles.data.js";
 import { createCard, resolveCover } from "./components/card/index.js";
 import { LANGUAGES, selectedLanguage } from "./language/index.js";
 import { SITE } from "./data/site.data.js";
+import { formatArticleDate } from "./utils/format-date/index.js";
 
 // Static footer duplicates SITE as a no-JS fallback; keep it in sync.
 document.querySelectorAll('.article-footer a[href^="mailto:"]').forEach((a) => {
@@ -49,7 +50,7 @@ sortedArticles.forEach((article) => {
     className: "article-card",
     cover: resolveCover(article.cover, isEs),
     plateText: article.date.slice(0, 4),
-    meta: article.date,
+    meta: formatArticleDate(article.date, isEs),
     title,
     titleHref: url,
     headingLevel: 2,

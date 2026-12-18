@@ -12,6 +12,7 @@ const TEXT = {
   copyEmail: { es: "Copiar correo", en: "Copy email" },
   copied: { es: "¡Copiado!", en: "Copied!" },
   writeEmail: { es: "Escribir correo", en: "Write email" },
+  opensNewTab: { es: " (se abre en una pestaña nueva)", en: " (opens in a new tab)" },
 };
 
 const contactContent = () => {
@@ -19,25 +20,23 @@ const contactContent = () => {
   container.classList.add("content__contact");
 
   const heading = document.createElement("h2");
-  heading.classList.add("cartouche");
-
-  const panel = document.createElement("div");
-  panel.classList.add("contact__panel");
+  heading.id = "section-contact-title";
+  heading.classList.add("contact__headword", "rise");
 
   const statement = document.createElement("p");
-  statement.classList.add("contact__statement");
-
-  const emailRow = document.createElement("div");
-  emailRow.classList.add("contact__email-row");
+  statement.classList.add("contact__line", "rise");
 
   const mailLink = document.createElement("a");
   mailLink.href = `mailto:${SITE.email}`;
   mailLink.textContent = SITE.email;
-  mailLink.classList.add("contact__email");
+  mailLink.classList.add("contact__mail", "rise");
+
+  const row = document.createElement("div");
+  row.classList.add("contact__row", "rise");
 
   const copyButton = document.createElement("button");
   copyButton.type = "button";
-  copyButton.classList.add("hero-action", "hero-action--secondary");
+  copyButton.classList.add("contact__action");
 
   const copiedText = document.createElement("span");
   copiedText.classList.add("contact__copied", "hidden");
@@ -48,7 +47,7 @@ const contactContent = () => {
   hiddenInput.value = SITE.email;
   hiddenInput.readOnly = true;
   hiddenInput.tabIndex = -1;
-  hiddenInput.setAttribute("aria-label", "Email address");
+  hiddenInput.setAttribute("aria-hidden", "true");
   hiddenInput.style.position = "absolute";
   hiddenInput.style.left = "-9999px";
 
@@ -56,26 +55,21 @@ const contactContent = () => {
     copyFieldText(hiddenInput, copyButton, copiedText);
   });
 
-  emailRow.append(mailLink, copyButton, copiedText, hiddenInput);
-
-  const linksRow = document.createElement("div");
-  linksRow.classList.add("contact__links");
-
   const githubLink = document.createElement("a");
   githubLink.href = SITE.githubUrl;
   githubLink.target = "_blank";
   githubLink.rel = "noopener noreferrer";
-  githubLink.classList.add("hero-action", "hero-action--secondary");
+  githubLink.appendChild(document.createTextNode("GitHub"));
+  const githubArrow = document.createElement("span");
+  githubArrow.setAttribute("aria-hidden", "true");
+  githubArrow.textContent = " ↗";
+  githubLink.appendChild(githubArrow);
+  const githubNote = document.createElement("span");
+  githubNote.classList.add("visually-hidden");
+  githubLink.appendChild(githubNote);
 
-  const githubIcon = document.createElement("i");
-  githubIcon.classList.add("fa-brands", "fa-github");
-  githubIcon.setAttribute("aria-hidden", "true");
-  githubLink.append(githubIcon, document.createTextNode(" GitHub"));
-
-  linksRow.appendChild(githubLink);
-
-  panel.append(statement, emailRow, linksRow);
-  container.append(heading, panel);
+  row.append(copyButton, copiedText, githubLink, hiddenInput);
+  container.append(heading, statement, mailLink, row);
 
   const render = (lang) => {
     const isEs = (lang || selectedLanguage) === LANGUAGES.SPANISH;
@@ -85,10 +79,7 @@ const contactContent = () => {
     copyButton.textContent = t("copyEmail");
     copiedText.textContent = t("copied");
     mailLink.setAttribute("aria-label", `${t("writeEmail")}: ${SITE.email}`);
-    githubLink.setAttribute(
-      "aria-label",
-      isEs ? "GitHub (se abre en una pestaña nueva)" : "GitHub (opens in a new tab)"
-    );
+    githubNote.textContent = t("opensNewTab");
   };
 
   render();

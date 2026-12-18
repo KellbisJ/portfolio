@@ -53,12 +53,10 @@ function setSelectedLanguage(newLanguage) {
   runLanguageTransition(swap, {
     exitTargets: [
       ...document.querySelectorAll(
-        "#main-content > .hero-header, #main-content > section, #main-content > footer"
+        "#main-content > .hero, #main-content .sheet > .sheet__section, #main-content > .contact, .site-footer"
       ),
     ],
-    fadeTargets: [
-      ...document.querySelectorAll(".nav-link__text, .lang-label"),
-    ],
+    fadeTargets: [...document.querySelectorAll(".nav-link__text")],
     toEnglish: newLanguage === LANGUAGES.ENGLISH,
   });
 }

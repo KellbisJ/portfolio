@@ -2,215 +2,103 @@ import { LANGUAGES, selectedLanguage } from "../../language/index.js";
 import { languageEmitter } from "../../language/eventEmitter.js";
 import { projectsMaterial } from "./projects.data.js";
 
+const TEXT = {
+  live: { es: "Ver proyecto", en: "Live" },
+  code: { es: "Código", en: "Code" },
+  opensNewTab: { es: " (se abre en una pestaña nueva)", en: " (opens in a new tab)" },
+  screenshot: { es: "vista del proyecto", en: "project view" },
+};
+
+const publicProjects = projectsMaterial.filter(
+  (project) => project.visibility !== "private-report"
+);
+
 const projectsContent = () => {
-  const CONTENT_PROJECTS = document.createElement("div");
-  CONTENT_PROJECTS.classList.add("content__projects");
+  const container = document.createElement("div");
+  container.classList.add("work__list");
 
-  const sectionHeading = document.createElement("h2");
-  sectionHeading.classList.add("cartouche");
-  CONTENT_PROJECTS.appendChild(sectionHeading);
+  const render = (lang) => {
+    const isEs = (lang || selectedLanguage) === LANGUAGES.SPANISH;
+    const langKey = isEs ? LANGUAGES.SPANISH : LANGUAGES.ENGLISH;
+    const t = (key) => TEXT[key][isEs ? "es" : "en"];
 
-  const shelf = document.createElement("div");
-  shelf.classList.add("project-shelf");
-  shelf.setAttribute("role", "region");
-  shelf.tabIndex = 0;
-  CONTENT_PROJECTS.appendChild(shelf);
+    container.innerHTML = "";
 
-  const posterCount = projectsMaterial.filter(
-    (project) => project.visibility !== "private-report"
-  ).length;
+    publicProjects.forEach((project, index) => {
+      const article = document.createElement("article");
+      article.classList.add("project", "rise");
 
-  const controls = document.createElement("div");
-  controls.classList.add("project-shelf-controls");
+      const number = document.createElement("span");
+      number.classList.add("project__no");
+      number.textContent = String(index + 1).padStart(2, "0");
 
-  const prevButton = document.createElement("button");
-  prevButton.type = "button";
-  prevButton.classList.add("project-shelf-btn");
-  prevButton.innerHTML = '<i class="fa-solid fa-chevron-left" aria-hidden="true"></i>';
-
-  const nextButton = document.createElement("button");
-  nextButton.type = "button";
-  nextButton.classList.add("project-shelf-btn");
-  nextButton.innerHTML = '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
-
-  const ticks = document.createElement("div");
-  ticks.classList.add("project-shelf-ticks");
-  ticks.setAttribute("aria-hidden", "true");
-
-  const tickElements = Array.from({ length: posterCount }, () => {
-    const tick = document.createElement("span");
-    tick.classList.add("project-shelf-tick");
-    ticks.appendChild(tick);
-    return tick;
-  });
-
-  const counter = document.createElement("span");
-  counter.classList.add("project-shelf-count");
-  counter.setAttribute("aria-hidden", "true");
-
-  controls.append(prevButton, nextButton, ticks, counter);
-  CONTENT_PROJECTS.appendChild(controls);
-
-  const scrollStep = () => {
-    const poster = shelf.querySelector(".project-poster");
-    if (!poster) return 0;
-    const gap = Number.parseFloat(getComputedStyle(shelf).columnGap) || 0;
-    return poster.getBoundingClientRect().width + gap;
-  };
-
-  const updateControls = () => {
-    const step = scrollStep();
-    const maxScroll = shelf.scrollWidth - shelf.clientWidth;
-    const index =
-      step > 0 ? Math.min(posterCount - 1, Math.round(shelf.scrollLeft / step)) : 0;
-    tickElements.forEach((tick, tickIndex) => {
-      tick.classList.toggle("is-active", tickIndex === index);
-    });
-    counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(posterCount).padStart(2, "0")}`;
-    prevButton.disabled = shelf.scrollLeft <= 8;
-    nextButton.disabled = shelf.scrollLeft >= maxScroll - 8;
-  };
-
-  const scrollShelf = (direction) => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    shelf.scrollBy({
-      left: direction * scrollStep(),
-      behavior: reduceMotion ? "auto" : "smooth",
-    });
-  };
-
-  prevButton.addEventListener("click", () => scrollShelf(-1));
-  nextButton.addEventListener("click", () => scrollShelf(1));
-  shelf.addEventListener("scroll", updateControls, { passive: true });
-  window.addEventListener("resize", updateControls);
-
-  const createProjectElements = () => {
-    shelf.innerHTML = "";
-    const headingText =
-      selectedLanguage === LANGUAGES.SPANISH ? "Trabajo seleccionado" : "Selected Work";
-    sectionHeading.textContent = headingText;
-    shelf.setAttribute("aria-label", headingText);
-    prevButton.setAttribute(
-      "aria-label",
-      selectedLanguage === LANGUAGES.SPANISH ? "Proyecto anterior" : "Previous project"
-    );
-    nextButton.setAttribute(
-      "aria-label",
-      selectedLanguage === LANGUAGES.SPANISH ? "Proyecto siguiente" : "Next project"
-    );
-    requestAnimationFrame(updateControls);
-
-    projectsMaterial
-      .filter((project) => project.visibility !== "private-report")
-      .forEach((project) => {
-      const poster = document.createElement("article");
-      poster.classList.add("project-poster");
-
-      const media = document.createElement("div");
-      media.classList.add("project-poster__media");
-
-      const bgImg = new Image();
-      const bgSrc = project.imageBackground || project.imageCard || "";
-      bgImg.src = bgSrc;
-      if (bgSrc.includes("ik.imagekit.io")) {
-        bgImg.srcset = `${bgSrc}&tr=w-480 480w, ${bgSrc}&tr=w-800 800w, ${bgSrc}&tr=w-1200 1200w`;
-        bgImg.sizes = "(max-width: 640px) 240px, 300px";
-      }
-      bgImg.alt = "";
-      bgImg.loading = "lazy";
-      bgImg.decoding = "async";
-      bgImg.width = 800;
-      bgImg.height = 500;
-      media.appendChild(bgImg);
-
-      const caption = document.createElement("div");
-      caption.classList.add("project-poster__caption");
+      const body = document.createElement("div");
+      body.classList.add("project__body");
 
       const title = document.createElement("h3");
-      title.classList.add("project-poster__title");
+      title.classList.add("project__name");
       title.textContent = project.title;
-      caption.appendChild(title);
 
-      if (project.outcome) {
-        const outcomeP = document.createElement("p");
-        outcomeP.classList.add("project-poster__outcome");
-        outcomeP.textContent = project.outcome[selectedLanguage];
-        caption.appendChild(outcomeP);
+      const description = document.createElement("p");
+      description.classList.add("project__desc");
+      description.textContent =
+        project.outcome?.[langKey] || project.descriptions?.[langKey] || "";
+
+      const stack = document.createElement("p");
+      stack.classList.add("project__stack");
+      stack.textContent = Object.keys(project.technologies || {}).join(" · ");
+
+      const links = document.createElement("div");
+      links.classList.add("project__links");
+
+      const appendLink = (href, label) => {
+        const link = document.createElement("a");
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.appendChild(document.createTextNode(label));
+        const arrow = document.createElement("span");
+        arrow.setAttribute("aria-hidden", "true");
+        arrow.textContent = " ↗";
+        link.appendChild(arrow);
+        const note = document.createElement("span");
+        note.classList.add("visually-hidden");
+        note.textContent = t("opensNewTab");
+        link.appendChild(note);
+        links.appendChild(link);
+      };
+
+      if (project.projectUrl) appendLink(project.projectUrl, t("live"));
+      if (project.repositoryUrl) appendLink(project.repositoryUrl, t("code"));
+
+      body.append(title, description, stack, links);
+
+      const media = document.createElement("div");
+      media.classList.add("project__media");
+
+      const image = new Image();
+      const src = project.imageBackground || project.imageCard || "";
+      image.src = src;
+      if (src.includes("ik.imagekit.io")) {
+        image.srcset = `${src}&tr=w-480 480w, ${src}&tr=w-800 800w, ${src}&tr=w-1200 1200w`;
+        image.sizes = "(max-width: 900px) 100vw, 220px";
       }
+      image.alt = `${project.title} — ${t("screenshot")}`;
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.width = 800;
+      image.height = 500;
+      media.appendChild(image);
 
-      const foot = document.createElement("div");
-      foot.classList.add("project-poster__foot");
-
-      const techWrap = document.createElement("div");
-      techWrap.classList.add("project-poster__tech");
-      techWrap.textContent = Object.keys(project.technologies).join(" · ");
-
-      const linksWrap = document.createElement("div");
-      linksWrap.classList.add("project-poster__links");
-
-      if (project.projectUrl) {
-        const liveLink = document.createElement("a");
-        liveLink.classList.add("project-poster__live");
-        liveLink.href = project.projectUrl;
-        liveLink.target = "_blank";
-        liveLink.rel = "noopener noreferrer";
-        const liveIcon = document.createElement("i");
-        liveIcon.className = "fa-solid fa-arrow-up-right-from-square";
-        liveIcon.setAttribute("aria-hidden", "true");
-        liveLink.appendChild(liveIcon);
-        liveLink.append(` ${selectedLanguage === LANGUAGES.SPANISH ? "Ver proyecto" : "Live"}`);
-        const liveNote = document.createElement("span");
-        liveNote.classList.add("visually-hidden");
-        liveNote.textContent = selectedLanguage === LANGUAGES.SPANISH ? " (se abre en una pestaña nueva)" : " (opens in a new tab)";
-        liveLink.appendChild(liveNote);
-        linksWrap.appendChild(liveLink);
-      }
-
-      if (project.repositoryUrl) {
-        const codeLink = document.createElement("a");
-        codeLink.classList.add("project-poster__code");
-        codeLink.href = project.repositoryUrl;
-        codeLink.target = "_blank";
-        codeLink.rel = "noopener noreferrer";
-        const codeIcon = document.createElement("i");
-        codeIcon.className = "fa-solid fa-file-code";
-        codeIcon.setAttribute("aria-hidden", "true");
-        codeLink.appendChild(codeIcon);
-        codeLink.append(" Code");
-        const codeNote = document.createElement("span");
-        codeNote.classList.add("visually-hidden");
-        codeNote.textContent = selectedLanguage === LANGUAGES.SPANISH ? " (se abre en una pestaña nueva)" : " (opens in a new tab)";
-        codeLink.appendChild(codeNote);
-        linksWrap.appendChild(codeLink);
-      }
-
-      if (project.reportUrl || project.caseStudyUrl) {
-        const reportLink = document.createElement("a");
-        reportLink.classList.add("project-poster__code");
-        reportLink.href = `${import.meta.env.BASE_URL || "/"}${project.reportUrl || project.caseStudyUrl}`;
-        const reportIcon = document.createElement("i");
-        reportIcon.className = "fa-solid fa-file-lines";
-        reportIcon.setAttribute("aria-hidden", "true");
-        reportLink.appendChild(reportIcon);
-        reportLink.append(` ${selectedLanguage === LANGUAGES.SPANISH ? "Leer informe" : "Read report"}`);
-        linksWrap.appendChild(reportLink);
-      }
-
-      foot.appendChild(techWrap);
-      foot.appendChild(linksWrap);
-      caption.appendChild(foot);
-
-      poster.appendChild(media);
-      poster.appendChild(caption);
-      shelf.appendChild(poster);
+      article.append(number, body, media);
+      container.appendChild(article);
     });
   };
 
-  createProjectElements();
+  render();
+  languageEmitter.on("languageChanged", render);
 
-  languageEmitter.on("languageChanged", createProjectElements);
-
-  return CONTENT_PROJECTS;
+  return container;
 };
 
 export { projectsContent };

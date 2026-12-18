@@ -1,5 +1,5 @@
 import { createPreviewMe } from "../preview-me/index.js";
-import { translateMenu } from "../translate-menu/index.js";
+import { createLanguageSwitch } from "../language-switch/index.js";
 import { technologiesContent } from "../technologies/index.js";
 import { projectsContent } from "../projects/index.js";
 import { researchContent } from "../research/index.js";
@@ -9,192 +9,282 @@ import { contactContent } from "../contact/index.js";
 import { LANGUAGES, selectedLanguage } from "../../language/index.js";
 import { languageEmitter } from "../../language/eventEmitter.js";
 
-const navLinkElements = {};
-
-const body = document.body;
-
-const LAYOUT = document.createElement("main");
-LAYOUT.classList.add("layout", "layout-hidden");
-LAYOUT.id = "main-content";
-LAYOUT.tabIndex = -1;
-
-// Ruled nav bar
-const stickyNav = document.createElement("nav");
-stickyNav.classList.add("sticky-nav");
-
-const navLinks = document.createElement("div");
-navLinks.classList.add("sticky-nav__links");
-
-// Page title
-const siteName = document.createElement("span");
-siteName.style.fontFamily = "var(--font-display)";
-siteName.style.fontSize = "0.8rem";
-siteName.style.fontWeight = "700";
-siteName.style.letterSpacing = "0.12em";
-siteName.style.textTransform = "uppercase";
-siteName.style.color = "var(--color-text)";
-siteName.textContent = "KS";
-navLinks.appendChild(siteName);
-
-const sections = [
-  { id: "section-work", icon: "fa-code", labelEs: "Trabajo", labelEn: "Work" },
-  { id: "section-skills", icon: "fa-microchip", labelEs: "Habilidades", labelEn: "Skills" },
-  { id: "section-certifications", icon: "fa-award", labelEs: "Certificaciones", labelEn: "Certifications" },
-  { id: "section-research", icon: "fa-flask", labelEs: "Artículos", labelEn: "Articles" },
-  { id: "section-about", icon: "fa-user", labelEs: "Sobre mí", labelEn: "About" },
-  { id: "section-contact", icon: "fa-envelope", labelEs: "Contacto", labelEn: "Contact" },
+const SECTIONS = [
+  {
+    id: "section-work",
+    labelEs: "Trabajo",
+    labelEn: "Work",
+    titleEs: "Trabajo seleccionado",
+    titleEn: "Selected Work",
+    inSheet: true,
+    content: projectsContent,
+  },
+  {
+    id: "section-skills",
+    labelEs: "Habilidades",
+    labelEn: "Skills",
+    titleEs: "Habilidades y tecnologías",
+    titleEn: "Skills & Technologies",
+    inSheet: true,
+    content: technologiesContent,
+  },
+  {
+    id: "section-certifications",
+    labelEs: "Certificaciones",
+    labelEn: "Certifications",
+    titleEs: "Certificaciones",
+    titleEn: "Certifications",
+    inSheet: true,
+    content: certificationsContent,
+  },
+  {
+    id: "section-research",
+    labelEs: "Artículos",
+    labelEn: "Articles",
+    titleEs: "Artículos",
+    titleEn: "Articles",
+    inSheet: true,
+    content: researchContent,
+  },
+  {
+    id: "section-about",
+    labelEs: "Sobre mí",
+    labelEn: "About",
+    titleEs: "Sobre mí",
+    titleEn: "About",
+    inSheet: true,
+    content: aboutContent,
+  },
+  {
+    id: "section-contact",
+    labelEs: "Contacto",
+    labelEn: "Contact",
+    titleEs: "Contacto",
+    titleEn: "Contact",
+    inSheet: false,
+    content: contactContent,
+  },
 ];
 
-sections.forEach((section) => {
+const skipLink = document.querySelector(".skip-link");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const nav = document.createElement("nav");
+nav.classList.add("nav");
+
+const brand = document.createElement("a");
+brand.classList.add("nav__brand");
+brand.href = "#top";
+brand.textContent = "KS";
+
+const navLinks = document.createElement("ul");
+navLinks.classList.add("nav__links");
+
+const navLinkElements = {};
+const navLinkTexts = {};
+
+const keepLinkVisible = (link) => {
+  if (!link || navLinks.scrollWidth <= navLinks.clientWidth) return;
+  const linkRect = link.getBoundingClientRect();
+  const containerRect = navLinks.getBoundingClientRect();
+  if (linkRect.left >= containerRect.left && linkRect.right <= containerRect.right) {
+    return;
+  }
+  const target =
+    navLinks.scrollLeft +
+    (linkRect.left - containerRect.left) -
+    (navLinks.clientWidth - linkRect.width) / 2;
+  navLinks.scrollTo({
+    left: target,
+    behavior: reducedMotion ? "auto" : "smooth",
+  });
+};
+
+const setActiveLink = (sectionId) => {
+  Object.entries(navLinkElements).forEach(([id, link]) => {
+    const active = id === sectionId;
+    link.classList.toggle("active", active);
+    if (active) {
+      link.setAttribute("aria-current", "location");
+      keepLinkVisible(link);
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+};
+
+SECTIONS.forEach((section) => {
+  const item = document.createElement("li");
   const link = document.createElement("a");
   link.href = `#${section.id}`;
   link.dataset.section = section.id;
   link.classList.add("nav-link");
 
-  const icon = document.createElement("i");
-  icon.className = `fa-solid ${section.icon}`;
-  icon.setAttribute("aria-hidden", "true");
-  link.appendChild(icon);
+  const label = document.createElement("span");
+  label.classList.add("nav-link__text");
+  link.appendChild(label);
 
-  const text = document.createElement("span");
-  text.textContent = selectedLanguage === LANGUAGES.SPANISH ? section.labelEs : section.labelEn;
-  text.classList.add("nav-link__text");
-  text.dataset.labelEs = section.labelEs;
-  text.dataset.labelEn = section.labelEn;
-  link.appendChild(text);
-
-  link.addEventListener("click", (e) => {
-    e.preventDefault();
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
     const target = document.getElementById(section.id);
     if (target) {
       window.history.pushState(null, "", `#${section.id}`);
-      target.scrollIntoView({ behavior: "smooth" });
+      target.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
       target.focus({ preventScroll: true });
     }
-    Object.values(navLinkElements).forEach((el) => {
-      el.classList.remove("active");
-      el.removeAttribute("aria-current");
-    });
-    link.classList.add("active");
-    link.setAttribute("aria-current", "true");
+    setActiveLink(section.id);
   });
 
-  navLinks.appendChild(link);
+  item.appendChild(link);
+  navLinks.appendChild(item);
   navLinkElements[section.id] = link;
+  navLinkTexts[section.id] = label;
 });
 
-// Language toggle in nav — wrapper owns the menu so no interactive
-// element is ever nested inside the toggle button.
-const translateWrap = document.createElement("div");
-translateWrap.classList.add("sticky-nav__translate-wrap");
+nav.append(brand, navLinks, createLanguageSwitch());
+document.body.appendChild(nav);
 
-const translateBtn = document.createElement("button");
-translateBtn.classList.add("sticky-nav__translate");
-translateBtn.type = "button";
+const LAYOUT = document.createElement("main");
+LAYOUT.classList.add("layout");
+LAYOUT.id = "main-content";
+LAYOUT.tabIndex = -1;
 
-const translateIcon = document.createElement("i");
-translateIcon.classList.add("fa-solid", "fa-language");
-translateIcon.setAttribute("aria-hidden", "true");
+const hero = createPreviewMe();
 
-const langText = document.createElement("span");
-langText.classList.add("lang-label");
-langText.textContent = "ES";
+const sheet = document.createElement("div");
+sheet.classList.add("sheet");
 
-translateBtn.append(translateIcon, langText);
-translateWrap.appendChild(translateBtn);
-navLinks.appendChild(translateWrap);
+const sheetSections = SECTIONS.filter((section) => section.inSheet).map(
+  (config, index, all) => {
+    const element = document.createElement("section");
+    element.id = config.id;
+    element.classList.add("sheet__section");
+    element.tabIndex = -1;
+    element.setAttribute("aria-labelledby", `${config.id}-title`);
 
-stickyNav.appendChild(navLinks);
-LAYOUT.appendChild(stickyNav);
+    const head = document.createElement("header");
+    head.classList.add("head");
 
-const makeSection = (id, className, contentEl) => {
-  const section = document.createElement("section");
-  section.id = id;
-  section.tabIndex = -1;
-  section.classList.add(className);
-  contentEl.style.width = "100%";
-  section.appendChild(contentEl);
-  return section;
-};
+    const heading = document.createElement("h2");
+    heading.id = `${config.id}-title`;
+    heading.classList.add("rise");
 
-const workSection = makeSection("section-work", "content__work", projectsContent());
-const skillsSection = makeSection("section-skills", "content__skills-section", technologiesContent());
-const certificationsSection = makeSection("section-certifications", "content__certifications-section", certificationsContent());
-const researchSection = makeSection("section-research", "content__research-section", researchContent());
-const aboutSection = makeSection("section-about", "content__about-section", aboutContent());
-const contactSection = makeSection("section-contact", "content__contact-section", contactContent());
+    const number = document.createElement("span");
+    number.classList.add("head__no", "rise");
+    number.textContent = `${String(index + 1).padStart(2, "0")} / ${String(
+      all.length
+    ).padStart(2, "0")}`;
 
-LAYOUT.append(workSection, skillsSection, certificationsSection, researchSection, aboutSection, contactSection);
+    head.append(heading, number);
+    element.append(head, config.content());
+    sheet.appendChild(element);
 
-// Footer
+    return { element, heading, config };
+  }
+);
+
+const contactConfig = SECTIONS.find((section) => !section.inSheet);
+const contactSection = document.createElement("section");
+contactSection.id = contactConfig.id;
+contactSection.classList.add("contact");
+contactSection.tabIndex = -1;
+contactSection.setAttribute("aria-labelledby", "section-contact-title");
+contactSection.appendChild(contactConfig.content());
+
+LAYOUT.append(hero, sheet, contactSection);
+document.body.appendChild(LAYOUT);
+
 const footer = document.createElement("footer");
 footer.classList.add("site-footer");
-const footerText = document.createElement("p");
-footer.appendChild(footerText);
-LAYOUT.appendChild(footer);
+const footerCopy = document.createElement("span");
+const footerPlate = document.createElement("span");
+footer.append(footerCopy, footerPlate);
+document.body.appendChild(footer);
 
-const updateFooterAndNav = (lang) => {
+const updateChrome = (lang) => {
   const isEs = (lang || selectedLanguage) === LANGUAGES.SPANISH;
   const year = new Date().getFullYear();
-  footerText.textContent = isEs
-    ? `© ${year} Kellbis Salazar`
-    : `© ${year} Kellbis Salazar`;
-  document.querySelectorAll(".nav-link__text").forEach((el) => {
-    el.textContent = isEs ? el.dataset.labelEs : el.dataset.labelEn;
+
+  nav.setAttribute("aria-label", isEs ? "Principal" : "Main");
+  brand.setAttribute(
+    "aria-label",
+    isEs ? "Kellbis Salazar — inicio" : "Kellbis Salazar — home"
+  );
+
+  SECTIONS.forEach((section) => {
+    navLinkTexts[section.id].textContent = isEs ? section.labelEs : section.labelEn;
   });
-  const skipLink = document.querySelector(".skip-link");
-  if (skipLink) skipLink.textContent = isEs ? "Saltar al contenido" : "Skip to content";
-};
-updateFooterAndNav();
-languageEmitter.on("languageChanged", updateFooterAndNav);
 
-// Create preview me (hero header)
-const CONTENT_ME = createPreviewMe();
-if (CONTENT_ME) {
-  LAYOUT.insertBefore(CONTENT_ME, workSection);
-  CONTENT_ME.classList.add("hero-header");
+  sheetSections.forEach(({ heading, config }) => {
+    heading.textContent = isEs ? config.titleEs : config.titleEn;
+  });
 
-  // Setup translate menu
-  const updateTranslateMenu = translateMenu(translateBtn, langText);
-  if (updateTranslateMenu) {
-    updateTranslateMenu();
+  if (skipLink) {
+    skipLink.textContent = isEs ? "Saltar al contenido" : "Skip to content";
   }
-}
 
-body.appendChild(LAYOUT);
+  footerCopy.textContent = `© ${year} Kellbis Salazar`;
+  footerPlate.textContent = isEs
+    ? "Placa 00 — el campo bajo la página"
+    : "Plate 00 — the field under the page";
 
-// Fade in layout after mount
-requestAnimationFrame(() => {
-  LAYOUT.classList.remove("layout-hidden");
-});
-
-// Section scroll spy
-const observerOptions = {
-  root: null,
-  rootMargin: "-40% 0px -55% 0px",
-  threshold: 0,
+  const activeLink = Object.values(navLinkElements).find((link) =>
+    link.classList.contains("active")
+  );
+  if (activeLink) keepLinkVisible(activeLink);
 };
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      const sectionId = entry.target.id;
-      Object.keys(navLinkElements).forEach((key) => {
-        const el = navLinkElements[key];
-        if (el) {
-          el.classList.toggle("active", key === sectionId);
-          if (key === sectionId) {
-            el.setAttribute("aria-current", "true");
-          } else {
-            el.removeAttribute("aria-current");
-          }
-        }
+const indexRises = () => {
+  [hero, ...sheetSections.map((section) => section.element), contactSection].forEach(
+    (root) => {
+      root.querySelectorAll(".rise").forEach((element, index) => {
+        element.style.setProperty("--rise-i", String(Math.min(index, 8)));
       });
     }
-  });
-}, observerOptions);
+  );
+};
 
-Object.values(navLinkElements).forEach((link) => {
-  const section = document.getElementById(link.dataset.section);
-  if (section) observer.observe(section);
+updateChrome();
+indexRises();
+
+languageEmitter.on("languageChanged", (lang) => {
+  updateChrome(lang);
+  indexRises();
 });
+
+const revealTargets = [
+  hero,
+  ...sheetSections.map((section) => section.element),
+  contactSection,
+];
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        revealObserver.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.02 }
+  );
+
+  revealTargets.forEach((target) => revealObserver.observe(target));
+
+  const scrollObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActiveLink(entry.target.id);
+      });
+    },
+    { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+  );
+
+  SECTIONS.forEach((section) => {
+    const element = document.getElementById(section.id);
+    if (element) scrollObserver.observe(element);
+  });
+} else {
+  revealTargets.forEach((target) => target.classList.add("is-in"));
+}
