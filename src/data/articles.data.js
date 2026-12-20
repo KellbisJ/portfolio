@@ -17,6 +17,26 @@ const articles = [
     tagsEs: ["Aprendizaje", "Métodos de estudio", "Programación", "Fisioterapia"],
     relatedProject: "Mastery Roadmap",
   },
+  {
+    slug: "repaso-sistema-oseo-articular",
+    url: "articles/repaso-sistema-oseo-articular/",
+    cover: {
+      src: "https://ik.imagekit.io/137/Portfolio/articlesimg/_.jpeg",
+      altEs: "Repaso de Sistema Óseo y Articular",
+      altEn: "Osseous and Articular System Review",
+    },
+    titleEn: "Osseous and Articular System Review",
+    titleEs: "Repaso de Sistema Óseo y Articular",
+    summaryEn:
+      "A review of the 27 topics of the Osseous and Articular System course: the bones, joints and tissues that form the locomotor system.",
+    summaryEs:
+      "Repaso de los 27 temas de la materia Sistema Óseo y Articular: los huesos, las articulaciones y los tejidos que forman el aparato locomotor.",
+    date: "2026-12-19",
+    category: "notes",
+    tagsEn: ["Anatomy", "Osseous system", "Joints", "Physiotherapy"],
+    tagsEs: ["Anatomía", "Sistema óseo", "Articulaciones", "Fisioterapia"],
+    relatedProject: "Apuntes de Fisioterapia, UNEFM",
+  },
 ];
 
 const sortedArticles = [...articles].sort((a, b) => b.date.localeCompare(a.date));
