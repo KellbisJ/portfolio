@@ -1,4 +1,4 @@
-import { LANGUAGES } from "../../language/index.js";
+import { LANGUAGES } from "../../language/codes.js";
 
 const projectsMaterial = [
   {

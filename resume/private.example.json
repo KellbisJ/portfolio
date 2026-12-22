@@ -1,0 +1,49 @@
+{
+  "phone": "",
+  "linkedinUrl": "",
+  "photo": "",
+  "projects": [
+    "MoviesKS",
+    "MMapWWeb"
+  ],
+  "location": {
+    "es": "",
+    "en": ""
+  },
+  "experience": [
+    {
+      "role": {
+        "es": "",
+        "en": ""
+      },
+      "organization": "",
+      "location": "",
+      "start": "2024-01",
+      "end": "present",
+      "summary": {
+        "es": "",
+        "en": ""
+      },
+      "highlights": {
+        "es": [],
+        "en": []
+      }
+    }
+  ],
+  "education": [
+    {
+      "degree": {
+        "es": "",
+        "en": ""
+      },
+      "institution": "",
+      "location": "",
+      "start": "2023-01",
+      "end": "present",
+      "summary": {
+        "es": "",
+        "en": ""
+      }
+    }
+  ]
+}

@@ -1,18 +1,11 @@
 import { languageEmitter } from "./eventEmitter.js";
 import { runLanguageTransition } from "./transition.js";
-
-const LANGUAGES = {
-  SPANISH: "Español",
-  ENGLISH: "English",
-};
-
-const LANGUAGE_STORAGE_KEY = "portfolio-language";
-
-const languageCodeOf = (language) =>
-  language === LANGUAGES.SPANISH ? "es" : "en";
-
-const languageFromCode = (code) =>
-  code === "es" ? LANGUAGES.SPANISH : code === "en" ? LANGUAGES.ENGLISH : null;
+import {
+  LANGUAGES,
+  LANGUAGE_STORAGE_KEY,
+  languageCodeOf,
+  languageFromCode,
+} from "./codes.js";
 
 let selectedLanguage = LANGUAGES.SPANISH;
 

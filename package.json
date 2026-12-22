@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "resume": "node resume/build.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -21,6 +22,7 @@
   },
   "type": "module",
   "devDependencies": {
+    "pdfmake": "^0.3.16",
     "vite": "^8.0.16"
   }
 }

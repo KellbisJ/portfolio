@@ -237,3 +237,8 @@ PRODUCT.md
 .pi
 
 # End of https://www.toptal.com/developers/gitignore/api/node,git,windows,macos,linux
+
+# Resume generator — private data, cached assets, generated PDFs
+resume/private.json
+resume/dist
+resume/.build

@@ -7,6 +7,7 @@ Visual tokens and type ramp: `DESIGN.md` (read for visual work). Product truth �
 - `pnpm dev` — Vite dev server, `http://localhost:5173/portfolio/` (base path in `vite.config.js`).
 - `pnpm build` — production build to `dist/`; multi-page inputs are auto-discovered in `vite.config.js` (main, `articles/`, each `articles/<slug>/` except `_`-prefixed folders).
 - `pnpm preview` — serve `dist/` on port 4173.
+- `pnpm resume` — renders the CV PDFs (`resume/dist/Kellbis-Salazar-CV-{en,es}.pdf`; `--lang en|es` for one) from the site data files plus the gitignored `resume/private.json` (copy `resume/private.example.json`: phone, LinkedIn URL, photo, experience, education). Template: `resume/template.js`. `projects` in `private.json` picks which public projects appear, in listed order (empty = all). PDFs, private data and cached fonts/photo are gitignored.
 - There is **no working test script** (`package.json` `test` is a placeholder that exits 1) and no lint gate installed. Never claim tests pass; verification is build + looking (below).
 - Deploy: push to `master` → `.github/workflows/deploy.yml` (pnpm 8 / Node 20, `pnpm install`, `pnpm run build`, upload `dist/` to GitHub Pages).
 - Package manager is pnpm (`pnpm-lock.yaml`); do not use npm (the repo's `devEngines` rejects it).
@@ -27,6 +28,7 @@ Visual tokens and type ramp: `DESIGN.md` (read for visual work). Product truth �
 
 - Every user-facing string exists in ES and EN. Components keep a local `TEXT` map, render via `render(lang)`, and re-render on `languageChanged` (the emitter in `src/language/`); grids are rebuilt by clearing `innerHTML` and re-appending cards. The home nav carries the ES/EN switch (`src/components/language-switch/index.js`); the chosen language persists in `localStorage` (`portfolio-language`, `es`/`en`) and is shared by the home page and article pages; article card links append `?lang=es|en` for the active UI language.
 - `SITE` in `src/data/site.data.js` is the single source for email/GitHub on the JS-rendered pages. Never hardcode them in components.
+- Data modules and Node scripts import `LANGUAGES` from `src/language/codes.js` (pure, no DOM); `src/language/index.js` owns the DOM-bound state and re-exports it. The resume generator reads the site data files directly — keep them Node-importable.
 
 ## Data contracts
 
