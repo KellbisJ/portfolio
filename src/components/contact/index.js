@@ -68,7 +68,20 @@ const contactContent = () => {
   githubNote.classList.add("visually-hidden");
   githubLink.appendChild(githubNote);
 
-  row.append(copyButton, copiedText, githubLink, hiddenInput);
+  const linkedInLink = document.createElement("a");
+  linkedInLink.href = SITE.linkedInUrl;
+  linkedInLink.target = "_blank";
+  linkedInLink.rel = "noopener noreferrer";
+  linkedInLink.appendChild(document.createTextNode("LinkedIn"));
+  const linkedInArrow = document.createElement("span");
+  linkedInArrow.setAttribute("aria-hidden", "true");
+  linkedInArrow.textContent = " ↗";
+  linkedInLink.appendChild(linkedInArrow);
+  const linkedInNote = document.createElement("span");
+  linkedInNote.classList.add("visually-hidden");
+  linkedInLink.appendChild(linkedInNote);
+
+  row.append(copyButton, copiedText, githubLink, linkedInLink, hiddenInput);
   container.append(heading, statement, mailLink, row);
 
   const render = (lang) => {
@@ -80,6 +93,7 @@ const contactContent = () => {
     copiedText.textContent = t("copied");
     mailLink.setAttribute("aria-label", `${t("writeEmail")}: ${SITE.email}`);
     githubNote.textContent = t("opensNewTab");
+    linkedInNote.textContent = t("opensNewTab");
   };
 
   render();

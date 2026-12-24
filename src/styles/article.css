@@ -154,6 +154,30 @@ html[data-article-lang="en"] [data-article-lang="es"] {
   text-underline-offset: 3px;
 }
 
+/* Figures are optional page content; the cap keeps an image inside the
+   text column so it reads as a plate, never wider than the paragraph. */
+.article-body figure {
+  margin: 32px auto;
+  max-width: 30rem;
+}
+
+.article-body figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--color-rule, #1a1d21);
+}
+
+.article-body figcaption {
+  margin-top: 8px;
+  font-family: var(--font-display, "Space Grotesk", sans-serif);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary, #5a5f66);
+}
+
 .article-related {
   border: 1px solid var(--color-rule, #1a1d21);
   padding: 16px 20px;
