@@ -150,6 +150,7 @@ LAYOUT.id = "main-content";
 LAYOUT.tabIndex = -1;
 
 const hero = createPreviewMe();
+hero.setAttribute("data-lang-motion", "");
 
 const sheet = document.createElement("div");
 sheet.classList.add("sheet");
@@ -159,6 +160,7 @@ const sheetSections = SECTIONS.filter((section) => section.inSheet).map(
     const element = document.createElement("section");
     element.id = config.id;
     element.classList.add("sheet__section");
+    element.setAttribute("data-lang-motion", "");
     element.tabIndex = -1;
     element.setAttribute("aria-labelledby", `${config.id}-title`);
 
@@ -187,6 +189,7 @@ const contactConfig = SECTIONS.find((section) => !section.inSheet);
 const contactSection = document.createElement("section");
 contactSection.id = contactConfig.id;
 contactSection.classList.add("contact");
+contactSection.setAttribute("data-lang-motion", "");
 contactSection.tabIndex = -1;
 contactSection.setAttribute("aria-labelledby", "section-contact-title");
 contactSection.appendChild(contactConfig.content());
@@ -196,6 +199,7 @@ document.body.appendChild(LAYOUT);
 
 const footer = document.createElement("footer");
 footer.classList.add("site-footer");
+footer.setAttribute("data-lang-motion", "");
 const footerCopy = document.createElement("span");
 const footerPlate = document.createElement("span");
 footer.append(footerCopy, footerPlate);

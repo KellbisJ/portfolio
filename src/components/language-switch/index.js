@@ -10,9 +10,9 @@ const OPTIONS = [
   { code: "en", language: LANGUAGES.ENGLISH, label: "EN", nameEs: "Inglés", nameEn: "English" },
 ];
 
-const createLanguageSwitch = () => {
+const createLanguageSwitch = (className = "") => {
   const wrap = document.createElement("div");
-  wrap.classList.add("lang-switch");
+  wrap.classList.add("lang-switch", ...className.split(" ").filter(Boolean));
   wrap.setAttribute("role", "group");
 
   const buttons = OPTIONS.map((option) => {

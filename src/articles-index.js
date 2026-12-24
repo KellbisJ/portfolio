@@ -3,7 +3,9 @@ import "./styles/article.css";
 import "./styles/card.css";
 import { sortedArticles, articleCategories } from "./data/articles.data.js";
 import { createCard, resolveCover } from "./components/card/index.js";
+import { createLanguageSwitch } from "./components/language-switch/index.js";
 import { LANGUAGES, selectedLanguage } from "./language/index.js";
+import { languageEmitter } from "./language/eventEmitter.js";
 import { SITE } from "./data/site.data.js";
 import { formatArticleDate } from "./utils/format-date/index.js";
 
@@ -18,7 +20,36 @@ document
     a.href = SITE.githubUrl;
   });
 
-const isEs = selectedLanguage === LANGUAGES.SPANISH;
+const TEXT = {
+  es: {
+    heading: "Artículos",
+    intro:
+      "Investigación, notas de lectura y apuntes breves, en español y en inglés. Algunos informes vienen de sistemas privados y se publican sin código, credenciales ni parámetros. Elige una categoría aquí.",
+    filterLabel: "Categoría de artículo",
+    navAria: "Índice de artículos",
+    navWork: "Trabajo",
+    navContact: "Contacto",
+    all: "Todos",
+    read: "Leer artículo",
+    about: " sobre",
+    related: "Relacionado",
+    showing: (shown, total) => `Mostrando ${shown} de ${total} artículos`,
+  },
+  en: {
+    heading: "Articles",
+    intro:
+      "Research, reading notes, and short updates, in English and Spanish. Some reports come from private systems. Pick a category here.",
+    filterLabel: "Article category",
+    navAria: "Article index",
+    navWork: "Work",
+    navContact: "Contact",
+    all: "All",
+    read: "Read article",
+    about: " about",
+    related: "Related",
+    showing: (shown, total) => `Showing ${shown} of ${total} articles`,
+  },
+};
 
 const CATEGORY_LABELS = {
   research: { es: "Investigación", en: "Research" },
@@ -26,57 +57,14 @@ const CATEGORY_LABELS = {
   notes: { es: "Notas", en: "Notes" },
 };
 
-const categoryLabel = (category) =>
+const categoryLabel = (category, isEs) =>
   CATEGORY_LABELS[category]?.[isEs ? "es" : "en"] ?? category;
 
 const heading = document.getElementById("articles-heading");
 const intro = document.getElementById("articles-intro");
 const list = document.getElementById("articles-list");
-
-if (isEs) {
-  heading.textContent = "Artículos";
-  intro.textContent =
-    "Investigación, notas de lectura y apuntes breves, en español y en inglés. Algunos informes vienen de sistemas privados y se publican sin código, credenciales ni parámetros. Elige una categoría aquí y usa el selector ES/EN en la página del artículo.";
-  document.documentElement.lang = "es";
-}
-
-const base = import.meta.env.BASE_URL || "/";
-
-sortedArticles.forEach((article) => {
-  const title = isEs ? article.titleEs : article.titleEn;
-  const url = `${base}${article.url}?lang=${isEs ? "es" : "en"}`;
-
-  const card = createCard({
-    className: "article-card",
-    cover: resolveCover(article.cover, isEs),
-    plateText: article.date.slice(0, 4),
-    meta: formatArticleDate(article.date, isEs),
-    title,
-    titleHref: url,
-    headingLevel: 2,
-    summary: isEs ? article.summaryEs : article.summaryEn,
-    tags: isEs ? article.tagsEs : article.tagsEn,
-    related: `${isEs ? "Relacionado" : "Related"}: ${article.relatedProject}`,
-    footerLink: {
-      href: url,
-      label: isEs ? "Leer artículo" : "Read article",
-      suffix: `${isEs ? " sobre" : " about"} ${title}`,
-    },
-  });
-
-  card.dataset.category = article.category;
-  list.appendChild(card);
-});
-
 const filter = document.getElementById("articles-filter");
 const filterStatus = document.getElementById("articles-filter-status");
-
-if (isEs) filter.setAttribute("aria-label", "Categoría de artículo");
-
-const shownText = (shown) =>
-  isEs
-    ? `Mostrando ${shown} de ${sortedArticles.length} artículos`
-    : `Showing ${shown} of ${sortedArticles.length} articles`;
 
 const presentCategories = articleCategories.filter((category) =>
   sortedArticles.some((article) => article.category === category)
@@ -88,9 +76,13 @@ sortedArticles.forEach((article) => {
 });
 
 const filterButtons = [];
-const applyFilter = (category, activeButton) => {
+let activeCategory = "all";
+
+const applyFilter = (category) => {
+  activeCategory = category;
+  const isEs = selectedLanguage === LANGUAGES.SPANISH;
   filterButtons.forEach((button) => {
-    const isActive = button === activeButton;
+    const isActive = button.dataset.category === category;
     button.classList.toggle("is-active", isActive);
     button.setAttribute("aria-pressed", String(isActive));
   });
@@ -100,22 +92,77 @@ const applyFilter = (category, activeButton) => {
     card.hidden = !visible;
     if (visible) shown += 1;
   });
-  filterStatus.textContent = shownText(shown);
+  filterStatus.textContent = TEXT[isEs ? "es" : "en"].showing(
+    shown,
+    sortedArticles.length
+  );
 };
 
-["all", ...presentCategories].forEach((category) => {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.textContent =
-    category === "all" ? (isEs ? "Todos" : "All") : categoryLabel(category);
-  button.setAttribute("aria-pressed", "false");
-  button.addEventListener("click", () => applyFilter(category, button));
-  filter.appendChild(button);
-  filterButtons.push(button);
-});
+const render = () => {
+  const isEs = selectedLanguage === LANGUAGES.SPANISH;
+  const text = isEs ? TEXT.es : TEXT.en;
 
-if (filterButtons.length) {
-  filterButtons[0].classList.add("is-active");
-  filterButtons[0].setAttribute("aria-pressed", "true");
-}
-filterStatus.textContent = shownText(sortedArticles.length);
+  heading.textContent = text.heading;
+  intro.textContent = text.intro;
+  document.title = `${text.heading} — Kellbis Salazar`;
+  document.documentElement.lang = isEs ? "es" : "en";
+  filter.setAttribute("aria-label", text.filterLabel);
+
+  const nav = document.querySelector(".article-nav");
+  nav.setAttribute("aria-label", text.navAria);
+  const [navWork, navContact] = nav.querySelectorAll(".nav-link__text");
+  navWork.textContent = text.navWork;
+  navContact.textContent = text.navContact;
+
+  list.innerHTML = "";
+  filter.innerHTML = "";
+  filterButtons.length = 0;
+
+  const base = import.meta.env.BASE_URL || "/";
+  sortedArticles.forEach((article) => {
+    const title = isEs ? article.titleEs : article.titleEn;
+    const url = `${base}${article.url}?lang=${isEs ? "es" : "en"}`;
+
+    const card = createCard({
+      className: "article-card",
+      cover: resolveCover(article.cover, isEs),
+      plateText: article.date.slice(0, 4),
+      meta: formatArticleDate(article.date, isEs),
+      title,
+      titleHref: url,
+      headingLevel: 2,
+      summary: isEs ? article.summaryEs : article.summaryEn,
+      tags: isEs ? article.tagsEs : article.tagsEn,
+      related: `${text.related}: ${article.relatedProject}`,
+      footerLink: {
+        href: url,
+        label: text.read,
+        suffix: `${text.about} ${title}`,
+      },
+    });
+
+    card.dataset.category = article.category;
+    list.appendChild(card);
+  });
+
+  ["all", ...presentCategories].forEach((category) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent =
+      category === "all" ? text.all : categoryLabel(category, isEs);
+    button.dataset.category = category;
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => applyFilter(category));
+    filter.appendChild(button);
+    filterButtons.push(button);
+  });
+
+  applyFilter(activeCategory);
+};
+
+render();
+languageEmitter.on("languageChanged", render);
+
+document
+  .querySelector(".article-header")
+  .appendChild(createLanguageSwitch("article-lang-toggle"));

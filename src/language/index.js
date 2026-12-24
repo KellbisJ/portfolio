@@ -40,15 +40,11 @@ function setSelectedLanguage(newLanguage) {
     languageEmitter.emit("languageChanged", newLanguage);
   };
 
-  // The sticky nav stays put as the control; only its labels crossfade.
-  // Persisting sections (hero, content sections, footer) carry the motion,
-  // so rebuilt innerHTML inside them does not interrupt the transition.
+  // Pages mark the regions that carry the language motion with
+  // data-lang-motion, so rebuilt innerHTML inside them does not interrupt
+  // the transition. The sticky nav stays put; only its labels crossfade.
   runLanguageTransition(swap, {
-    exitTargets: [
-      ...document.querySelectorAll(
-        "#main-content > .hero, #main-content .sheet > .sheet__section, #main-content > .contact, .site-footer"
-      ),
-    ],
+    exitTargets: [...document.querySelectorAll("[data-lang-motion]")],
     fadeTargets: [...document.querySelectorAll(".nav-link__text")],
     toEnglish: newLanguage === LANGUAGES.ENGLISH,
   });

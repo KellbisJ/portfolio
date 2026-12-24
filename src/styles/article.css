@@ -183,7 +183,8 @@ html[data-article-lang="en"] [data-article-lang="es"] {
   margin-top: 32px;
 }
 
-.article-card[hidden] {
+/* card.css's subgrid rule ties this specificity and loads later. */
+.articles-list > .article-card[hidden] {
   display: none;
 }
 

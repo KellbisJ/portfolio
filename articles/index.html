@@ -29,24 +29,29 @@
     <header class="article-header">
       <nav class="article-nav" aria-label="Article index">
         <a href="../">Kellbis Salazar</a>
-        <a href="../#section-work">Work</a>
-        <a href="../#section-contact">Contact</a>
+        <a href="../#section-work"><span class="nav-link__text">Work</span></a>
+        <a href="../#section-contact"><span class="nav-link__text">Contact</span></a>
       </nav>
     </header>
 
     <main>
-      <h1 class="article-title" id="articles-heading">Articles</h1>
-      <p id="articles-intro">
+      <h1 class="article-title" id="articles-heading" data-lang-motion>Articles</h1>
+      <p id="articles-intro" data-lang-motion>
         Research, reading notes, and short updates, in English and Spanish. Some reports come
         from private systems. Pick a
-        category here, then use the ES/EN switch on the article page.
+        category here.
       </p>
 
-      <div class="article-lang-toggle articles-filter" id="articles-filter" role="group" aria-label="Article category">
-      </div>
+      <div
+        class="article-lang-toggle articles-filter"
+        id="articles-filter"
+        role="group"
+        aria-label="Article category"
+        data-lang-motion
+      ></div>
       <p class="visually-hidden" role="status" id="articles-filter-status"></p>
 
-      <div class="articles-list" id="articles-list"></div>
+      <div class="articles-list" id="articles-list" data-lang-motion></div>
 
       <noscript>
         <ul>
