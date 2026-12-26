@@ -1,5 +1,25 @@
 const articles = [
   {
+    slug: "walking-through-market-cycles",
+    url: "articles/walking-through-market-cycles/",
+    cover: {
+      src: "https://ik.imagekit.io/137/Portfolio/Articles/2026_tradesreview/_%20(2).jpeg",
+      altEs: "Un hombre con rostro de gráfico de velas dentro de un triángulo negro, un ojo en la frente.",
+      altEn: "A man with a candlestick-chart face inside a black triangle, one eye on the forehead.",
+    },
+    titleEn: "Walking Through Market Cycles: A Review of Bitcoin's Price Action This Year",
+    titleEs: "Caminando por los ciclos del mercado: una revisión de la acción del precio de Bitcoin este año",
+    summaryEn:
+      "Five swing trades on the weekly chart, three wins and two losses, and the decision that closed a trading year.",
+    summaryEs:
+      "Cinco swing trades en el gráfico semanal, tres victorias y dos derrotas, y la decisión que cerró un año de operaciones.",
+    date: "2026-12-26",
+    category: "notes",
+    tagsEn: ["Trading", "Bitcoin", "Weekly chart", "Drawdown"],
+    tagsEs: ["Trading", "Bitcoin", "Gráfico semanal", "Drawdown"],
+    relatedProject: "Personal trading journal, 2026",
+  },
+  {
     slug: "what-survives-the-way-of-learning",
     url: "articles/what-survives-the-way-of-learning/",
     cover: {

@@ -14,7 +14,13 @@
     <meta property="og:title" content="[Article title] — Kellbis Salazar" />
     <meta property="og:description" content="[One-sentence description of the article for search and sharing, in the fallback language.]" />
     <meta property="og:url" content="https://kellbisj.github.io/portfolio/articles/[slug]/" />
-    <meta name="twitter:card" content="summary" />
+    <!-- When a cover is provided, fill og:image / og:image:alt / twitter:image with its src and alt, and set
+         twitter:card to summary_large_image. When cover is null, delete the og:image and twitter:image lines
+         and keep twitter:card at summary. -->
+    <meta property="og:image" content="[Cover image URL.]" />
+    <meta property="og:image:alt" content="[Alt text in the fallback language.]" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="[Cover image URL.]" />
     <meta name="twitter:title" content="[Article title] — Kellbis Salazar" />
     <meta name="twitter:description" content="[One-sentence description of the article for search and sharing, in the fallback language.]" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@300..700&display=swap" />
