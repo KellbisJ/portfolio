@@ -163,8 +163,11 @@ html[data-article-lang="en"] [data-article-lang="es"] {
 
 .article-body figure img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 26rem;
   height: auto;
+  margin: 0 auto;
   border: 1px solid var(--color-rule, #1a1d21);
 }
 
